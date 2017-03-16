@@ -1,7 +1,7 @@
 
 ## Setting up a dev environment using Vagrant and `oc cluster up`
 
-1. Within your [origin](https://github.com/openshift/origin) fork, create `.vagrant-openshift.json` with the following contents:
+Within your [origin](https://github.com/openshift/origin) fork, create `.vagrant-openshift.json` with the following contents:
 
 ```JavaScript
 {
@@ -12,7 +12,7 @@
 }
 ```
 
-1. run the following:
+Run the following:
  
 ```bash
 vagrant up
@@ -23,7 +23,7 @@ unset KUBECONFIG
 oc cluster up --metrics --public-hostname=10.245.2.2 --routing-suffix=10.245.2.2.xip.io  --version=latest
 ```
 
-2. Then, within your [origin-web-console](https://github.com/openshift/origin-web-console) fork, create or edit `app/config.local.js` with the following contents:
+Then, within your [origin-web-console](https://github.com/openshift/origin-web-console) fork, create or edit `app/config.local.js` with the following contents:
   
 ```javascript
 window.OPENSHIFT_CONFIG = {
@@ -57,14 +57,14 @@ window.OPENSHIFT_VERSION = {
 };
 ```
 
-3. Then run:
+Then run:
 ```bash
 grunt serve
 ```
 
-4. Visit [https://localhost:9000](https://localhost:9000)
+Visit [https://localhost:9000](https://localhost:9000)
 
-5. Visit [https://metrics-openshift-infra.10.245.2.2.xip.io/hawkular/metrics](https://metrics-openshift-infra.10.245.2.2.xip.io/hawkular/metrics)
+Visit [https://metrics-openshift-infra.10.245.2.2.xip.io/hawkular/metrics](https://metrics-openshift-infra.10.245.2.2.xip.io/hawkular/metrics)
 
 
 ## Configuring your Vagrant dev environment for use within a VirtualBox virtual machine 
