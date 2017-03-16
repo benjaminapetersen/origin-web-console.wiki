@@ -3,30 +3,29 @@
 
 1. Within your [origin](https://github.com/openshift/origin) fork, create `.vagrant-openshift.json` with the following contents:
 
-   ```javascript
+```JavaScript
 {
    "private_network_ip": "10.245.2.2",
    "cpus": 4,
    "memory": 7168,
    "sync_folders_type": "nfs"
 }
-   ```
+```
 
-1. `vagrant up`
+1. run the following:
+ 
+```bash
+vagrant up
+vagrant ssh`
+cd /data/src/github.com/openshift/origin
+make clean build
+unset KUBECONFIG
+oc cluster up --metrics --public-hostname=10.245.2.2 --routing-suffix=10.245.2.2.xip.io  --version=latest
+```
 
-1. `vagrant ssh`
-
-1. `cd /data/src/github.com/openshift/origin`
-
-1. `make clean build`
-
-1. `unset KUBECONFIG`
-
-1. `oc cluster up --metrics --public-hostname=10.245.2.2 --routing-suffix=10.245.2.2.xip.io  --version=latest`
-
-1. Within your [origin-web-console](https://github.com/openshift/origin-web-console) fork, create or edit `app/config.local.js` with the following contents:
+2. Then, within your [origin-web-console](https://github.com/openshift/origin-web-console) fork, create or edit `app/config.local.js` with the following contents:
   
-   ```javascript
+```javascript
 window.OPENSHIFT_CONFIG = {
   apis: {
     hostPort: "10.245.2.2:8443",
@@ -56,13 +55,16 @@ window.OPENSHIFT_VERSION = {
   openshift: "dev-mode",
   kubernetes: "dev-mode"
 };
-   ```
+```
 
-1. `grunt serve`
+3. Then run:
+```bash
+grunt serve
+```
 
-1. Visit [https://localhost:9000](https://localhost:9000)
+4. Visit [https://localhost:9000](https://localhost:9000)
 
-1. Visit [https://metrics-openshift-infra.10.245.2.2.xip.io/hawkular/metrics](https://metrics-openshift-infra.10.245.2.2.xip.io/hawkular/metrics)
+5. Visit [https://metrics-openshift-infra.10.245.2.2.xip.io/hawkular/metrics](https://metrics-openshift-infra.10.245.2.2.xip.io/hawkular/metrics)
 
 
 ## Configuring your Vagrant dev environment for use within a VirtualBox virtual machine 
