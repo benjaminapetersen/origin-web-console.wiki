@@ -16,7 +16,7 @@ Run the following:
  
 ```bash
 vagrant up
-vagrant ssh`
+vagrant ssh
 cd /data/src/github.com/openshift/origin
 make clean build
 unset KUBECONFIG
