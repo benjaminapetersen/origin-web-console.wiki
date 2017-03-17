@@ -16,8 +16,8 @@ NOTE: this is NOT using Vagrant, rather this is running locally on Docker
   # as usual, following the typical setup (i will inline this here soon)
   $ export OS_BUILD_ENV_GOLANG=1.8
   $ export OS_DEBUG=true
-  $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
   $ make release   # this take long time....  go get coffee. and maybe a bagel.  a nice bagel.
+  $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
 ```
 
 
