@@ -10,34 +10,18 @@ Checkout Jim's branch:
 
 NOTE: You will have to run `make release` in vagrant to build the images & ensure you get the latest, this will be noted later.
 
-- install go 1.7 (it won't work on go 1.6)
-  - if using vagrant, you may need to `vagrant destroy`, then `vagrant box remove fedora_inst` and `vagrant box remove fedora_deps` 
-  - then you can `vagrant up` to get the latest version of the `fedora_inst` box
-  - this box should come with go 1.7
 
-```bash
-  # vagrant ssh
-  # download a new tar  
-  $ wget https://golang.org/doc/install?download=go1.8.linux-amd64.tar.gz
-  # with whatever version:
-  $ tar -C /usr/local -xzf go1.8.linux-amd64.tar.gz
-  # move or delete your old go
-  $ which go
-  $ rm /bin/go
-  # or if you are worried about losing, can just rename:
-  $ mv /bin/go /bin/go-old-version
-  # move or copy your extracted go to the appropriate location that it existed previously:
-  $ sudo cp go /bin/go
-```
 
 Run the usual vagrant setup:
 
 ```bash
   # as usual, following the typical setup (i will inline this here soon)
-  $ make clean # perhaps sudo...
-  $ make release # perhaps sudo...
-  # TODO: rest of stuff
+  $ export OS_BUILD_ENV_GOLANG=1.8
+  $ export OS_DEBUG=true
+  $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env make build WHAT=cmd/oc
+  $ make release   # this take long time....  go get coffee. and maybe a bagel.  a nice bagel.
 ```
+
 
 - set enableTemplateServiceBroker: true in the master-config
 
