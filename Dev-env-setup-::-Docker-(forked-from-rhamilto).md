@@ -30,7 +30,19 @@
 
         Note:  [go](http://golang.org/) (and a [GOPATH](https://github.com/openshift/origin/blob/master/CONTRIBUTING.adoc#develop-locally-on-your-host)) is required to run the build-go.sh command.
 
-     1. Determine path to oc binary built in the previous step (e.g., `/Users/rhamilto/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64`)
+     1. Determine path to oc binary built in the previous step (e.g., `~/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64`)
+
+```bash
+# if you previously installed oc, check where:
+$ which oc   # /usr/local/bin/oc
+# remove it
+$ rm /usr/local/bin/oc
+# and copy the newly built oc to the prev oc's location:
+$ cp ~/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64/oc /usr/local/bin/oc
+# or, do the following & just add it to your path so you can rebuild whenever you feel like it & not have to 
+# move the file around
+
+```
 
      1. Add the location of built `oc` binary to your path:
         1. `sudo nano ~/.bash_profile`
