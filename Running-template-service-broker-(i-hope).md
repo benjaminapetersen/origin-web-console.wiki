@@ -17,8 +17,9 @@ git checkout --track jim-minter/template_service_broker
 
 Next, we need to build the appropriate release binaries and images for the server:
 ```bash
-  # Might need these vars, might not. 
+  # Might need the version 1.8
   $ export OS_BUILD_ENV_GOLANG=1.8
+  # This is very helpful, little more output
   $ export OS_DEBUG=true
   # WARN=1 is required for Mac on `make release` for now, see:
   # https://github.com/openshift/origin/issues/13464
