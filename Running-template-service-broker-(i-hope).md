@@ -15,42 +15,36 @@ git fetch jim-minter
 git checkout --track jim-minter/template_service_broker
 ```
 
-Next, we need to build the appropriate release binaries and images:
+Next, we need to build the appropriate release binaries and images for the server:
 ```bash
   $ export OS_BUILD_ENV_GOLANG=1.8
   $ export OS_DEBUG=true
-  // NOTE: look at the things we have committed & be sure to add instructions here?
-  # WARN=1 is required for Mac because of <cryptic-weird-reason> else it won't work. :)
-  # The short answer is we build images for linux in a container, but then extract them out to the mac system 
-  # and then *things happen* and WARN=1 fixes it so these things don't happen.
+  # WARN=1 is required for Mac on `make release` for now, see:
+  # https://github.com/openshift/origin/issues/13464
   $ WARN=1 make release   # this take long time....  go get coffee. and maybe a bagel.  a nice bagel.
+```
+
+We also need to build a client for our Mac environment:
+```bash
   $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
 ```
 
 Next, enable the template service broker in the MasterConfig:
-
 ```bash
   # make release creates images tagged `:latest` and with the SHA of the last commit
   # you may not want the PullAlways behavior from `:latest`, so instruct `cluster up`
   # to use the images tagged with the last SHA:
   $ oc cluster up --version="$( git log -1 --pretty=%h )"
+  $ docker exec origin cp /var/lib/origin/openshift.local.config/master/master-config.yaml{,.original}
+  $ docker exec origin openshift ex config patch /var/lib/origin/openshift.local.config/master/master-config.yaml.original --patch='{"enableTemplateServiceBroker": "true"}' > /var/lib/origin/openshift.local.config/master/master-config.yaml
   $ oc cluster down
-  $ oc ex config patch /openshift.local.config/master/master-config.yaml --patch='enableTemplateServiceBroker: true'
-oc cluster up --version=latest --use-existing-config
+  $ oc cluster up --version="$( git log -1 --pretty=%h )" --use-existing-config --metrics
 ``` 
-
-to write out a default config file to a specified location.  Then, you can edit the file via `vim /openshift.local.config/master/master-config.yaml` and find the `enableTemplateServiceBroker: false` line to flip the bool. 
-
-then run:
-
-```bash
-$ oc cluster up --metrics --version=latest --host-config-dir=/openshift.local.config
-```
 
 now, reconcile cluster roles:
 
 ```bash
-oadm policy reconcile-cluster-roles
+  $ oadm policy reconcile-cluster-roles
 ```
 
 <!-- 
