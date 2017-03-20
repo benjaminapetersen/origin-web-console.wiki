@@ -33,14 +33,14 @@
      1. Determine path to oc binary built in the previous step (e.g., `~/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64`)
 
 ```bash
-# if you previously installed oc, check where:
-$ which oc   # /usr/local/bin/oc
-# remove it
-$ rm /usr/local/bin/oc
-# and copy the newly built oc to the prev oc's location:
-$ cp ~/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64/oc /usr/local/bin/oc
-# or, do the following & just add it to your path so you can rebuild whenever you feel like it & not have to 
-# move the file around
+  # if you previously installed oc, check where:
+  $ which oc   # /usr/local/bin/oc
+  # remove it
+  $ rm /usr/local/bin/oc
+  # and copy the newly built oc to the prev oc's location:
+  $ cp ~/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64/oc /usr/local/bin/oc
+  # or, do the following & just add it to your path so you can rebuild whenever you feel like it & not have to 
+  # move the file around
 
 ```
 
@@ -61,18 +61,19 @@ $ cp ~/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64/oc /usr
 
 1. Open a new Terminal window (so the changes from the previous step are loaded) and run
 
-   ```
-   $ oc cluster up --metrics --version=latest
-   ```
+ ```
+  $ oc cluster up --metrics --version=latest
+ ```
 
-   To stop your cluster, run:
-   ```
-   $ oc cluster down
-   ```
+ To stop your cluster, run:
+ 
+ ```
+  $ oc cluster down
+ ```
 
 1. Within your [origin-web-console](https://github.com/openshift/origin-web-console) fork, create or edit `app/config.local.js` with the following contents:
 
-   ```javascript
+```JavaScript
 window.OPENSHIFT_CONFIG = {
   apis: {
     hostPort: "127.0.0.1:8443",
@@ -102,7 +103,7 @@ window.OPENSHIFT_VERSION = {
   openshift: "dev-mode",
   kubernetes: "dev-mode"
 };
-   ```
+```
 
 1. `grunt serve`
 
