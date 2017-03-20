@@ -27,6 +27,13 @@ Next, we need to build the appropriate images:
   $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
 ```
 
+Next
+```bash
+  # make release creates images tagged `:latest` and with the SHA of the last commit
+  # you may not want the PullAlways behavior from `:latest`, so instruct `cluster up`
+  # to use the images tagged with the last SHA:
+  $ oc cluster up --version="$( git log -1 --pretty=%h )"
+```
 
 - set enableTemplateServiceBroker: true in the master-config
 
