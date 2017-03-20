@@ -62,24 +62,22 @@ Some things to check if things are fishy at this point:
   $ docker images
 -->
 
-- then: 
+- then you will need the project `demo` to use the rest of the scripts provided: 
 ```bash
 $ oc login -u developer -p developer
-# The test scripts expect this project to exist (maybe? or were they supposed to make it?)
 $ oc new-project demo
 ```
-- go to:
-	- `pkg/template/servicebroker/test-scripts` (inside vagrant, this will be `/data/src/github.com/openshift/origin/pkg/tem.../test.-scripts`)
-	- oc create -f <the_yaml_file_here>
-- then:
-	- scripts here like catalog.sh should do meaningful things against the service broker to prove it's working
-- then:
-	- examples/sample-app/application-template-stibuild.json
-		 - ensure this template exists in the openshift namespace
-- then 
-	-./catalog.sh should return it
-	- and ./provision.sh should provision it
-	- etc
-	- see README.md in the scripts directory
-	- you might need to fiddle a little with the environment variables, but it should be fairly obvious
+
+Now use the yaml file in the test-scripts dir to create resources:
+```bash
+# there are a few scripts in pkg/template/servicebroker/test-scripts
+$ oc create -f pkg/template/servicebroker/test-scripts/clusterrole.yaml 
+# and then you should create the following:
+$ oc create -f examples/sample-app/application-template-stibuild.json -n openshift
+```
+Now, you can attempt to run (from the `pkg/template/servicebroker/test-scripts` directory, these are not written to run from other dirs):
+```bash
+./catalog.sh
+./provision.sh
+```
 
