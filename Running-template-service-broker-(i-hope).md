@@ -24,9 +24,9 @@ Next, we need to build the appropriate release binaries and images for the serve
   $ WARN=1 make release   # this take long time....  go get coffee. and maybe a bagel.  a nice bagel.
 ```
 
-We also need to build a client for our Mac environment:
+We also need to build clients for our Mac environment:
 ```bash
-  $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
+  $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT='cmd/oc cmd/oadm'
 ```
 
 Next, enable the template service broker in the MasterConfig:
