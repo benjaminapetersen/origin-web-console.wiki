@@ -20,7 +20,7 @@ Next, we need to build the appropriate images:
   $ export OS_BUILD_ENV_GOLANG=1.8
   $ export OS_DEBUG=true
   // NOTE: look at the things we have committed & be sure to add instructions here?
-  $ make release   # this take long time....  go get coffee. and maybe a bagel.  a nice bagel.
+  $ WARN=1 make release   # this take long time....  go get coffee. and maybe a bagel.  a nice bagel.
   $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
 ```
 
