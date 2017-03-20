@@ -62,6 +62,12 @@ Some things to check if things are fishy at this point:
   $ docker images
 -->
 
+- then: 
+```bash
+$ oc login -u developer -p developer
+# The test scripts expect this project to exist (maybe? or were they supposed to make it?)
+$ oc new-project demo
+```
 - go to:
 	- `pkg/template/servicebroker/test-scripts` (inside vagrant, this will be `/data/src/github.com/openshift/origin/pkg/tem.../test.-scripts`)
 	- oc create -f <the_yaml_file_here>
