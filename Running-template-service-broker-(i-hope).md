@@ -6,14 +6,17 @@
 
 - also Paul Morie, Ben Parees for service catalog 
 
-Checkout Jim's branch:
-
-NOTE: You will have to run `make release` in vagrant to build the images & ensure you get the latest, this will be noted later.
-
 NOTE: this is NOT using Vagrant, rather this is running locally on Docker
 
+First, checkout Jim's service broker branch:
 ```bash
-  # as usual, following the typical setup (i will inline this here soon)
+git remote add jim-minter https://github.com/jim-minter/origin.git
+git fetch jim-minter
+git checkout --track jim-minter/template_service_broker
+```
+
+Next, we need to build the appropriate images:
+```bash
   $ export OS_BUILD_ENV_GOLANG=1.8
   $ export OS_DEBUG=true
   $ make release   # this take long time....  go get coffee. and maybe a bagel.  a nice bagel.
