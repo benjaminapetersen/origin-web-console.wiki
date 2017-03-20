@@ -28,7 +28,7 @@ Next, we need to build the appropriate release binaries and images for the serve
 
 We also need to build clients for our Mac environment:
 ```bash
-  $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT='cmd/oc cmd/oadm'
+  $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
 ```
 
 Next, enable the template service broker in the MasterConfig:
@@ -50,7 +50,10 @@ Next, enable the template service broker in the MasterConfig:
 now, reconcile cluster roles:
 
 ```bash
-  $ oadm policy reconcile-cluster-roles
+  # we did not build the `openshift` binary or make the `oadm` symlink for brevity's sake
+  # before, so we will not have `oadm` on the local machine. We just use the one on the
+  # master container instead
+  $ docker exec origin oadm policy reconcile-cluster-roles
 ```
 
 <!-- 
