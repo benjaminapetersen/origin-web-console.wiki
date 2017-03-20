@@ -6,7 +6,7 @@
 
 - also Paul Morie, Ben Parees for service catalog 
 
-NOTE: this is NOT using Vagrant, rather this is running locally on Docker
+NOTE: this is NOT using Vagrant, rather this is running locally on Docker. Be sure you have [Docker for mac installed](https://docs.docker.com/docker-for-mac/install/).
 
 First, checkout Jim's service broker branch:
 ```bash
