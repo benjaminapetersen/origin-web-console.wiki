@@ -77,7 +77,8 @@ $ oc create -f examples/sample-app/application-template-stibuild.json -n openshi
 ```
 Now, you can attempt to run (from the `pkg/template/servicebroker/test-scripts` directory, these are not written to run from other dirs):
 ```bash
-./catalog.sh
-./provision.sh
+$ cd pkg/template/servicebroker/test-scripts
+$ ./catalog.sh
+$ ./provision.sh
 ```
 
