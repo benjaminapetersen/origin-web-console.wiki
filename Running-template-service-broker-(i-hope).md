@@ -15,7 +15,7 @@ git fetch jim-minter
 git checkout --track jim-minter/template_service_broker
 ```
 
-Next, we need to build the appropriate images:
+Next, we need to build the appropriate release binaries and images:
 ```bash
   $ export OS_BUILD_ENV_GOLANG=1.8
   $ export OS_DEBUG=true
@@ -27,26 +27,15 @@ Next, we need to build the appropriate images:
   $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
 ```
 
-Next
+Next, enable the template service broker in the MasterConfig:
+
 ```bash
   # make release creates images tagged `:latest` and with the SHA of the last commit
   # you may not want the PullAlways behavior from `:latest`, so instruct `cluster up`
   # to use the images tagged with the last SHA:
   $ oc cluster up --version="$( git log -1 --pretty=%h )"
-```
-
-- set enableTemplateServiceBroker: true in the master-config
-
-I found the easiest way to set the above var is to do:
-
-```bash
-# this prob doesnt work cuz oc cluster up might wreck the file:
-# openshift start --write-config=/openshift.local.config 
-# so
-# instead:
-oc cluster up --version=latest;
-oc cluster down; 
-edit the file; TODO: make better notes here! enableTemplateServiceBroker: true
+  $ oc cluster down
+  $ oc ex config patch /openshift.local.config/master/master-config.yaml --patch='enableTemplateServiceBroker: true'
 oc cluster up --version=latest --use-existing-config
 ``` 
 
