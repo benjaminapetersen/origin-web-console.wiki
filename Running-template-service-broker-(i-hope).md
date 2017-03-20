@@ -38,7 +38,7 @@ Next, enable the template service broker in the MasterConfig:
   # exit the master-config.yml, which is in the `origin` container:
   $ docker exec -it origin bash
   $ cp /var/lib/origin/openshift.local.config/master/master-config.yaml{,.original}
-  $ openshift ex config patch /var/lib/origin/openshift.local.config/master/master-config.yaml.original --patch='{\"enableTemplateServiceBroker\": \"true\"}' > /var/lib/origin/openshift.local.config/master/master-config.yaml
+  $ openshift ex config patch /var/lib/origin/openshift.local.config/master/master-config.yaml.original --patch='{"enableTemplateServiceBroker": true}' > /var/lib/origin/openshift.local.config/master/master-config.yaml
   $ exit
   # restart the cluster from your host for the config change to take effect
   $ oc cluster down
