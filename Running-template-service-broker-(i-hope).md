@@ -35,8 +35,12 @@ Next, enable the template service broker in the MasterConfig:
   # you may not want the PullAlways behavior from `:latest`, so instruct `cluster up`
   # to use the images tagged with the last SHA:
   $ oc cluster up --version="$( git log -1 --pretty=%h )"
-  $ docker exec origin cp /var/lib/origin/openshift.local.config/master/master-config.yaml{,.original}
-  $ docker exec origin openshift ex config patch /var/lib/origin/openshift.local.config/master/master-config.yaml.original --patch='{"enableTemplateServiceBroker": "true"}' > /var/lib/origin/openshift.local.config/master/master-config.yaml
+  # exit the master-config.yml, which is in the `origin` container:
+  $ docker exec -it origin bash
+  $ cp /var/lib/origin/openshift.local.config/master/master-config.yaml{,.original}
+  $ openshift ex config patch /var/lib/origin/openshift.local.config/master/master-config.yaml.original --patch='{\"enableTemplateServiceBroker\": \"true\"}' > /var/lib/origin/openshift.local.config/master/master-config.yaml
+  $ exit
+  # restart the cluster from your host for the config change to take effect
   $ oc cluster down
   $ oc cluster up --version="$( git log -1 --pretty=%h )" --use-existing-config --metrics
 ``` 
