@@ -20,6 +20,9 @@ Next, we need to build the appropriate images:
   $ export OS_BUILD_ENV_GOLANG=1.8
   $ export OS_DEBUG=true
   // NOTE: look at the things we have committed & be sure to add instructions here?
+  # WARN=1 is required for Mac because of <cryptic-weird-reason> else it won't work. :)
+  # The short answer is we build images for linux in a container, but then extract them out to the mac system 
+  # and then *things happen* and WARN=1 fixes it so these things don't happen.
   $ WARN=1 make release   # this take long time....  go get coffee. and maybe a bagel.  a nice bagel.
   $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
 ```
