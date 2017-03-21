@@ -92,5 +92,7 @@ $ ./provision.sh
 Now, see if you can get template instances:
 ```bash
 oc get templateinstances 
+#
+oc get templateinstances -o yaml
 ```
 
