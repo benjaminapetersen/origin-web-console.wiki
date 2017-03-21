@@ -10,6 +10,13 @@
    1. Enter `172.30.0.0/16` and press `return`
    1. Click on `Apply and Restart`
 
+1. You will also want to increase the memory and CPU you give Docker
+   1. From the Docker menu in the toolbar, select `Preferences...`
+   1. Click on the `Advanced` tab
+   1. Set `CPUs` to something between 4 and 8
+   1. Set memory to at least 6 or 8gig (esp if you have metrics running, else you may be able to get by with less)
+   1. Click on `Apply and Restart`
+
 1. Install `socat`
    1. If not already installed, install [Homebrew for Mac](http://brew.sh/)
    1. Install socat
