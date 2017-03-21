@@ -89,10 +89,20 @@ $ ./catalog.sh
 $ ./provision.sh
 ```
 
-Now, see if you can get template instances:
+Now, see if you can get template instances. By running provision, you provision/instantiate (you choose the word) one of those services into a service instance with the template service broker, the service instance is represented internally by two objects:
+1) the templateinstance
+2) what is currently called a templatebrokeruuidmap
+the existence of these two things confirms that an instantiation has occured
+and when you run deprovision, they are removed.
+
+So take a look at these objects:
 ```bash
 oc get templateinstances 
-#
+# look for status.conditions.status = "True" and status.conditions.type = Ready
+# then you will know the provision worked.  if the condition is instantiatefailed, there should be an error message
 oc get templateinstances -o yaml
+
+
+oc get templatebrokeruuidmaps -o yaml
 ```
 
