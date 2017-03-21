@@ -69,7 +69,8 @@
 1. Open a new Terminal window (so the changes from the previous step are loaded) and run
 
  ```
-  $ oc cluster up --metrics --version=latest
+  # the --use-existing-config flag is optional
+  $ oc cluster up --metrics --version=latest --use-existing-config
  ```
 
  To stop your cluster, run:
