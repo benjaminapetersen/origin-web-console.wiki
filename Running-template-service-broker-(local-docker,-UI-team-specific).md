@@ -8,7 +8,7 @@
 
 NOTE: this is NOT using Vagrant, rather this is running locally on Docker. Be sure you have [Docker for mac installed](https://docs.docker.com/docker-for-mac/install/).  Then follow the [Docker on mac](https://github.com/benjaminapetersen/origin-web-console/wiki/Dev-env-setup-::-Docker-(forked-from-rhamilto)) instructions to run `origin-web-console` locally, pointed at the API in the docker containers (rather than the previous virtual machine with Vagrant).
 
-First, checkout Jim's service broker branch:
+First, checkout Jim's [service broker branch](https://github.com/openshift/origin/pull/12953):
 ```bash
 git remote add jim-minter https://github.com/jim-minter/origin.git
 git fetch jim-minter
