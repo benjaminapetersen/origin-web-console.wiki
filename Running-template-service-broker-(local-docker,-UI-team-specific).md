@@ -81,6 +81,8 @@ $ oc create -f examples/sample-app/application-template-stibuild.json -n openshi
 Now, you can attempt to run (from the `pkg/template/servicebroker/test-scripts` directory, these are not written to run from other dirs):
 ```bash
 # do not run these as system:admin, use a non-admin user
+# then make requesterUsername available to the following scripts
+export requesterUsername=<your-non-admin-user>
 $ cd pkg/template/servicebroker/test-scripts
 $ ./catalog.sh
 $ ./provision.sh
