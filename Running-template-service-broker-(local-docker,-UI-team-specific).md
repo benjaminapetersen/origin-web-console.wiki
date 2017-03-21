@@ -70,10 +70,13 @@ $ oc new-project demo
 
 Now use the yaml file in the test-scripts dir to create resources:
 ```bash
+# to do the following, you will have to be system:admin
+$ oc login -u system:admin
 # there are a few scripts in pkg/template/servicebroker/test-scripts
 $ oc create -f pkg/template/servicebroker/test-scripts/clusterrole.yaml 
 # and then you should create the following:
 $ oc create -f examples/sample-app/application-template-stibuild.json -n openshift
+# now return to whatever user you were previously using (developer:developer)
 ```
 Now, you can attempt to run (from the `pkg/template/servicebroker/test-scripts` directory, these are not written to run from other dirs):
 ```bash
