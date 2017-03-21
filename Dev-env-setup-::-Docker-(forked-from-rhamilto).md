@@ -81,35 +81,52 @@
 1. Within your [origin-web-console](https://github.com/openshift/origin-web-console) fork, create or edit `app/config.local.js` with the following contents:
 
 ```JavaScript
-window.OPENSHIFT_CONFIG = {
-  apis: {
-    hostPort: "127.0.0.1:8443",
-    prefix: "/apis"
-  },
-  api: {
-    openshift: {
-      hostPort: "127.0.0.1:8443",
-      prefix: "/oapi"
-    },
-    k8s: {
-      hostPort: "127.0.0.1:8443",
-      prefix: "/api"
-    }
-  },
-  auth: {
-    oauth_authorize_uri: "https://127.0.0.1:8443/oauth/authorize",
-    oauth_redirect_base: "https://localhost:9000/dev-console",
-    oauth_client_id: "openshift-web-console",
-    logout_uri: ""
-  },
-  loggingURL: "",
-  metricsURL: "https://metrics-openshift-infra.127.0.0.1.nip.io/hawkular/metrics"
-};
+  // likely at this point you have or still run Openshift in a variety of environments.
+  // To keep from having a bunch of duplicate configs, keep the hosts in vars at the 
+  // top of your config, then swap the one that is actually in use:
+  var vagrantHost = '10.245.2.2';
+  var dockerHost = '127.0.0.1';    // I am currently using Docker
+  var localHost = 'localhost';
+  var port = ':8443';  // all use the same port
 
-window.OPENSHIFT_VERSION = {
-  openshift: "dev-mode",
-  kubernetes: "dev-mode"
-};
+  // now, pick what you are actually using:
+  var host = dockerHost;
+  var hostAndPort = host + port;
+
+  // and the following config should work:
+  var OPENSHIFT_CONFIG = {
+    apis: {
+      hostPort: hostAndPort,
+      prefix: "/apis"
+    },
+    api: {
+      openshift: {
+        hostPort: hostAndPort,
+        prefix: "/oapi"
+      },
+      k8s: {
+        hostPort: hostAndPort,
+        prefix: "/api"
+      }
+    },
+    auth: {
+      oauth_authorize_uri: hostAndPort + "/oauth/authorize",
+      oauth_redirect_base: "https://localhost:9000/dev-console",
+      oauth_client_id: "openshift-web-console",
+      logout_uri: ""
+    },
+    loggingURL: "",
+    metricsURL: "https://metrics-openshift-infra." + host + ".xip.io/hawkular/metrics"
+  };
+
+  window.OPENSHIFT_VERSION = {
+    openshift: "dev-mode",
+    kubernetes: "dev-mode"
+  };
+
+  // export the config
+  window.OPENSHIFT_CONFIG = OPENSHIFT_CONFIG;
+  console.log('using the following OPENSHIFT_CONFIG: ', window.OPENSHIFT_CONFIG);
 ```
 
 1. `grunt serve`
