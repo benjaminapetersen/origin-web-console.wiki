@@ -134,4 +134,4 @@
 
 1. Visit [https://localhost:9000](https://localhost:9000)
 
-1. Visit [https://metrics-openshift-infra.127.0.0.1.nip.io/hawkular/metrics](https://metrics-openshift-infra.127.0.0.1.nip.io/hawkular/metrics)
+1. Visit [https://metrics-openshift-infra.127.0.0.1.nip.io/hawkular/metrics](https://metrics-openshift-infra.127.0.0.1.nip.io/hawkular/metrics) & approve otherwise you will not get metrics.
