@@ -106,3 +106,16 @@ oc get templateinstances -o yaml
 oc get templatebrokeruuidmaps -o yaml
 ```
 
+## Setting up the catalog
+
+Once we have the Broker, we can setup the catalog & get them to talk to each other.  
+
+Deploy the catalog with the template [in this gist](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd), you can create the file & use `oc create -f` or you can paste it into the web console.
+
+```bash
+oc create -f path/to/the/service-catalog.yaml
+```
+
+
+
+
