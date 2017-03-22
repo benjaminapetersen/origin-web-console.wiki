@@ -117,5 +117,52 @@ oc create -f path/to/the/service-catalog.yaml
 ```
 
 
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+# WIP NOTES
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+# Deploying the catalog via template 
+
+This [gist file](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd) is necessary.
+
+
+## Simplify instructions:
+
+after logging in as cluster admin:
+
+```bash
+  oc login -u system:admin
+```
+replace:
+
+```bash
+  docker exec origin oadm policy reconcile-cluster-roles
+```
+with:
+
+```bash
+  oc adm policy reconcile-cluster-roles
+```
+
+
+## Metrics 
+
+leave metrics off, currently bilding with Jim's branch 
+will not run metrics, as we look for a matching tag on 
+the metrics deployer image w/your running origin.  Since 
+we are building origin off an arbitrary tag based on the 
+current state, there will be no match:
+
+Example of the error:
+
+```bash
+  # origin is at tag 643678c
+  # there is no metrics-deployer with this tag. 
+  Back-off pulling image "openshift/origin-metrics-deployer:643678c"
+```
+
+
+
+
 
 
