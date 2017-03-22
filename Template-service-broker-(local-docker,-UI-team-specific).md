@@ -113,6 +113,9 @@ oc get templateinstances -o yaml
 oc get templatebrokeruuidmaps -o yaml
 ```
 
+> TIP: Its not ideal, but if you ran the above `make build WHAT=cmd/oc`, you can create an `ocDev` alias in your `.bash_profile` and point at the built version with something like `alias ocDev='/Users/bpeterse/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64/oc'`.  That way, you can keep your `oc` from homebrew as your default for commands like `oc cluster up`, but still have this handy for `oc get templateinstances`.  This should go away.
+
+
 ## Setting up the catalog
 
 Once we have the Broker, we can setup the catalog & get them to talk to each other.  
