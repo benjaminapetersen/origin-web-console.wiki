@@ -98,8 +98,12 @@ Now, see if you can get template instances. By running provision, you provision/
 the existence of these two things confirms that an instantiation has occured
 and when you run deprovision, they are removed.
 
-So take a look at these objects:
+Take a look at these objects.
+NOTE: you MUST use the built version of `oc`, if you are using a different version of `oc` it will not recognize the `templateinstances` resource & will complain!
 ```bash
+# NOTE: as stated above, if you get:
+#   the server doesn't have a resource type "templateinstances"
+# You are not using the version of oc compiled with this branch.  You'll have to build it!
 oc get templateinstances 
 # look for status.conditions.status = "True" and status.conditions.type = Ready
 # then you will know the provision worked.  if the condition is instantiatefailed, there should be an error message
