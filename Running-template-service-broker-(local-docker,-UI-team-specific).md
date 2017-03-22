@@ -125,8 +125,9 @@ oc create -f path/to/the/service-catalog.yaml
 
 This [gist file](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd) is necessary.
 
+## Update the above reconcile commands 
 
-## Simplify some of the instructions above by removing `docker exec`, we don't actually need to exec into the origin container.
+Simplify some of the instructions above by removing `docker exec`, we don't actually need to exec into the origin container.
 
 after logging in as cluster admin:
 
