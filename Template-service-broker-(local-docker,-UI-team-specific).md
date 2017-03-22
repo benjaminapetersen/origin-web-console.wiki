@@ -38,7 +38,8 @@ Next, enable the template service broker in the MasterConfig:
   # to use the images tagged with the last SHA:
   $ oc cluster up --version="$( git log -1 --pretty=%h )"
   # exit the master-config.yml, which is in the `origin` container:
-  $ docker exec -it origin bash
+  # `docker exec -it`  
+  $ docker exec --interactive --tty origin bash
   $ cp /var/lib/origin/openshift.local.config/master/master-config.yaml{,.original}
   $ openshift ex config patch /var/lib/origin/openshift.local.config/master/master-config.yaml.original --patch='{"enableTemplateServiceBroker": true}' > /var/lib/origin/openshift.local.config/master/master-config.yaml
   $ exit
@@ -58,6 +59,7 @@ now, reconcile cluster roles:
 
 <!-- 
 Some things to check if things are fishy at this point:
+  # looka the running docker containers (ps=processes)
   $ docker ps | grep origin
   $ docker images
 -->
