@@ -1,4 +1,4 @@
-## Runing with the Open Service Broker API
+## Running with the Open Service Broker API
 
 Contacts:
 - Jim Minter
