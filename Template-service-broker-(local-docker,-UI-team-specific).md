@@ -33,6 +33,7 @@ We also need to build clients for our Mac environment:
 
 Next, enable the template service broker in the MasterConfig:
 ```bash
+  $ cd /path/to/openshift/origin
   # make release creates images tagged `:latest` and with the SHA of the last commit
   # you may not want the PullAlways behavior from `:latest`, so instruct `cluster up`
   # to use the images tagged with the last SHA:
