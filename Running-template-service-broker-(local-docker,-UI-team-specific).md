@@ -162,6 +162,12 @@ Example of the error:
   Back-off pulling image "openshift/origin-metrics-deployer:643678c"
 ```
 
+# Talking to the Broker with the Catalog 
+
+Create a broker resource with the url for your running template broker.  
+
+- use [this file]( https://github.com/kubernetes-incubator/service-catalog/blob/master/contrib/examples/apiserver/broker.yaml)
+- not sure if `authSecret` is needed
 
 
 
