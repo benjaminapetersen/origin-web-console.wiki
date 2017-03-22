@@ -132,11 +132,11 @@ Check the Monitoring page at `dev-console/project/<project-name>/browse/events` 
 # WIP NOTES (to clean up and migrate into instructions above)
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-# Deploying the catalog via template 
+### Deploying the catalog via template 
 
 This [gist file](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd) is necessary.
 
-## Update the above reconcile commands 
+### Update the above reconcile commands 
 
 Simplify some of the instructions above by removing `docker exec`, we don't actually need to exec into the origin container.
 
@@ -157,7 +157,7 @@ with:
 ```
 
 
-## Metrics 
+### Metrics 
 
 leave metrics off, currently bilding with Jim's branch 
 will not run metrics, as we look for a matching tag on 
@@ -173,14 +173,19 @@ Example of the error:
   Back-off pulling image "openshift/origin-metrics-deployer:643678c"
 ```
 
-# Talking to the Broker with the Catalog 
+### Talking to the Broker with the Catalog 
 
 Create a broker resource with the url for your running template broker.  
 
 - use [this file]( https://github.com/kubernetes-incubator/service-catalog/blob/master/contrib/examples/apiserver/broker.yaml)
 - not sure if `authSecret` is needed
 
+### Updates to cluster up
 
+We can update cluster up to write the config to a dir on the host as well as define a pvc dir.  This is ideal for us:
 
+```bash
+oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
+```
 
 
