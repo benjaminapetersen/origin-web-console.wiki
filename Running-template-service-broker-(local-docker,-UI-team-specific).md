@@ -1,9 +1,9 @@
-## openshift :: template-service-broker
+## Runing with the Open Service Broker API
 
+Contacts:
 - Jim Minter
 - #jmintre irc
 - jim-minter github
-
 - also Paul Morie, Ben Parees for service catalog 
 
 NOTE: this is NOT using Vagrant, rather this is running locally on Docker. Be sure you have [Docker for mac installed](https://docs.docker.com/docker-for-mac/install/).  Then follow the [Docker on mac](https://github.com/benjaminapetersen/origin-web-console/wiki/Dev-env-setup-::-Docker-(forked-from-rhamilto)) instructions to run `origin-web-console` locally, pointed at the API in the docker containers (rather than the previous virtual machine with Vagrant).
