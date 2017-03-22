@@ -116,9 +116,10 @@ Deploy the catalog with the template [in this gist](https://gist.github.com/jwfo
 oc create -f path/to/the/service-catalog.yaml
 ```
 
+Check the Monitoring page at `dev-console/project/<project-name>/browse/events` to see if things run as expected.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-# WIP NOTES
+# WIP NOTES (to clean up and migrate into instructions above)
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 # Deploying the catalog via template 
