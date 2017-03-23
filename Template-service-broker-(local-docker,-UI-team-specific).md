@@ -10,9 +10,11 @@ NOTE: this is NOT using Vagrant, rather this is running locally on Docker. Be su
 
 First, checkout Jim's [service broker branch](https://github.com/openshift/origin/pull/12953):
 ```bash
-git remote add jim-minter https://github.com/jim-minter/origin.git
-git fetch jim-minter
-git checkout --track jim-minter/template_service_broker
+# cd to origin, if you are not there yet. 
+$ cd /path/to/openshift/origin
+$ git remote add jim-minter https://github.com/jim-minter/origin.git
+$ git fetch jim-minter
+$ git checkout --track jim-minter/template_service_broker
 ```
 
 Next, we need to build the appropriate release binaries and images for the server:
@@ -33,7 +35,6 @@ We also need to build clients for our Mac environment:
 
 Next, enable the template service broker in the MasterConfig:
 ```bash
-  $ cd /path/to/openshift/origin
   # make release creates images tagged `:latest` and with the SHA of the last commit
   # you may not want the PullAlways behavior from `:latest`, so instruct `cluster up`
   # to use the images tagged with the last SHA:
