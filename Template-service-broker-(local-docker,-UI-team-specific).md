@@ -57,12 +57,14 @@ now, reconcile cluster roles:
   # we did not build the `openshift` binary or make the `oadm` symlink for brevity's sake
   # before, so we will not have `oadm` on the local machine. We just use the one on the
   # master container instead
-  $ docker exec origin oadm policy reconcile-cluster-roles
+  # rather than `docker exec origin oadm policy reconcile-cluster-roles`
+  $ oc login -u system:admin
+  $ oc adm policy reconcile-cluster-roles
 ```
 
 <!-- 
 Some things to check if things are fishy at this point:
-  # looka the running docker containers (ps=processes)
+  # look at the running docker containers (ps=processes)
   $ docker ps | grep origin
   $ docker images
 -->
