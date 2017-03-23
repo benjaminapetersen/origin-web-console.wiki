@@ -18,6 +18,7 @@
    1. Click on `Apply and Restart`
 
 1. Install `socat`
+   1. Socat is a command line utility that allows for bidirectional data transfer. 
    1. If not already installed, install [Homebrew for Mac](http://brew.sh/)
    1. Install socat
 
