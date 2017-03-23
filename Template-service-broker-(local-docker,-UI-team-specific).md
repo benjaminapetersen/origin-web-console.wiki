@@ -8,14 +8,7 @@ Contacts:
 
 NOTE: this is NOT using Vagrant, rather this is running locally on Docker. Be sure you have [Docker for mac installed](https://docs.docker.com/docker-for-mac/install/).  Then follow the [Docker on mac](https://github.com/benjaminapetersen/origin-web-console/wiki/Dev-env-setup-::-Docker-(forked-from-rhamilto)) instructions to run `origin-web-console` locally, pointed at the API in the docker containers (rather than the previous virtual machine with Vagrant).
 
-First, checkout Jim's [service broker branch](https://github.com/openshift/origin/pull/12953):
-```bash
-# cd to origin, if you are not there yet. 
-$ cd /path/to/openshift/origin
-$ git remote add jim-minter https://github.com/jim-minter/origin.git
-$ git fetch jim-minter
-$ git checkout --track jim-minter/template_service_broker
-```
+UPDATE: as of March 22, 2017, Jim's broker branch has merged to master.  You no longer have to pull his branch.  However, you will still want to follow the following instructions and set flags appropriately.
 
 Next, we need to build the appropriate release binaries and images for the server:
 ```bash
@@ -114,7 +107,7 @@ oc get templateinstances
 oc get templateinstances -o yaml
 
 
-oc get templatebrokeruuidmaps -o yaml
+oc get brokertemplateinstances -o yaml
 ```
 
 > TIP: Its not ideal, but if you ran the above `make build WHAT=cmd/oc`, you can create an `ocDev` alias in your `.bash_profile` and point at the built version with something like `alias ocDev='/Users/bpeterse/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64/oc'`.  That way, you can keep your `oc` from homebrew as your default for commands like `oc cluster up`, but still have this handy for `oc get templateinstances`.  This should go away.
