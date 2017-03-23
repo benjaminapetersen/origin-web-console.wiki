@@ -47,7 +47,8 @@ Next, enable the template service broker in the MasterConfig:
   $ exit
   # restart the cluster from your host for the config change to take effect
   $ oc cluster down
-  $ oc cluster up --version="$( git log -1 --pretty=%h )" --use-existing-config --metrics
+  # currently not using  --metrics, building --version=<git-log-tag> will not be compatible with --metrics
+  $ oc cluster up --version="$( git log -1 --pretty=%h )" --use-existing-config
 ``` 
 
 now, reconcile cluster roles:
