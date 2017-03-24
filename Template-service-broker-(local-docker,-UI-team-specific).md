@@ -223,4 +223,15 @@ We can update cluster up to write the config to a dir on the host as well as def
 oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
 ```
 
+## Additions from SAM to get the broker & service catalog talking
+
+Hey so I have it working. At first, I tried to assign a service account to the controller-manager pod and give it cluster role templateservicebroker-client. That didn't work. So I ended up doing this:
+
+ oc adm policy add-cluster-role-to-group templateservicebroker-client system:unauthenticated
+
+which is horrible, but effective. The catalog is talking to the template broker. I haven't provisioned anything, but I see the service classes loaded in the log.
+
+Jessica, Ben, FYI. This is the broker I added:
+
+https://gist.github.com/spadgett/5706a3bf284a24775c4b4f35f91b1dcc
 
