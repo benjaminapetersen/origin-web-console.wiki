@@ -86,7 +86,7 @@ now, reconcile cluster roles:
   # `oc adm` is an alias to `oadm`.
   # we did not build `cmd/oadm` when we build `cmd/oc`
   # we could also docker exec openshift oadm policy reconcile-cluster-roles 
-  $ oc login -y system:admin
+  $ oc login -u system:admin
   $ oc adm policy reconcile-cluster-roles
 ```
 
