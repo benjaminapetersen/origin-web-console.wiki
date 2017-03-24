@@ -223,7 +223,7 @@ We can update cluster up to write the config to a dir on the host as well as def
 oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
 ```
 
-## Additions from SAM to get the broker & service catalog talking
+## Additions from Sam to get the broker & service catalog talking
 
 Hey so I have it working. At first, I tried to assign a service account to the controller-manager pod and give it cluster role templateservicebroker-client. That didn't work. So I ended up doing this:
 
