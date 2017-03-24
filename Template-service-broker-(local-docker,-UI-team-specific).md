@@ -1,3 +1,5 @@
+UPDATE: preserving this for the sake of the notes, but @spadgett has an updated (cleaner) version that gets the Broker + Catalog running & communicating.  [Visit it here](https://github.com/spadgett/origin-web-catalog/wiki/Running-the-Catalog-with-the-Template-Broker#build-and-run-origin).
+
 ## Running with the Open Service Broker API
 
 Contacts:
