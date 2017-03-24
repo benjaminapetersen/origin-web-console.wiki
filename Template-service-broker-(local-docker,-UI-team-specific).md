@@ -76,6 +76,9 @@ Next, we will `oc cluster up` and enable the template service broker in the Mast
   $ vim $HOME/openshift.local.config/master/master-config.yaml
   #
   # restart the cluster from your host, using the new config 
+  # if you want to start clean:
+  $  oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config 
+  # if you want to preserve your data between cluster down / cluster up:
   $ oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
 ``` 
 
