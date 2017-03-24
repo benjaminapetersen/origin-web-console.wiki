@@ -6,11 +6,13 @@ Contacts:
 - jim-minter github
 - also Paul Morie, Ben Parees for service catalog 
 
-NOTE: this is NOT using Vagrant, rather this is running locally on Docker. Be sure you have [Docker for mac installed](https://docs.docker.com/docker-for-mac/install/).  Then follow the [Docker on mac](https://github.com/benjaminapetersen/origin-web-console/wiki/Dev-env-setup-::-Docker-(forked-from-rhamilto)) instructions to run `origin-web-console` locally, pointed at the API in the docker containers (rather than the previous virtual machine with Vagrant).
+~~We are going to be building origin from source, using Jim Minter's [template service broker branch](https://github.com/openshift/origin/pull/12953).~~ UPDATE: as of March 22, 2017, Jim's broker branch has merged to master.  You no longer have to pull his branch.  However, you will still want to follow the following instructions and set flags appropriately.
 
-UPDATE: as of March 22, 2017, Jim's broker branch has merged to master.  You no longer have to pull his branch.  However, you will still want to follow the following instructions and set flags appropriately.
+These instructions use [Docker for mac installed](https://docs.docker.com/docker-for-mac/install/) using v1.13.1, not Vagrant.
+There are instructions for getting a [Docker based environment up and running here](https://github.com/benjaminapetersen/origin-web-console/wiki/Dev-env-setup-::-Docker-(forked-from-rhamilto)). 
 
-Next, we need to build the appropriate release binaries and images for the server:
+
+First, we need to build the appropriate release binaries and images for the server:
 ```bash
   # Might need the version 1.8
   $ export OS_BUILD_ENV_GOLANG=1.8
@@ -21,37 +23,70 @@ Next, we need to build the appropriate release binaries and images for the serve
   $ WARN=1 make release   # this take long time....  go get coffee. and maybe a bagel.  a nice bagel.
 ```
 
-We also need to build clients for our Mac environment:
+<!-- 
+NOTE: if you get the following error, there is a HACKY fix:
+
+```bash 
+# see if docker is running:
+$ docker ps
+> Error response from daemon: client is newer than server (client API version: 1.24, server API version: 1.20)
+# welp, gotta lie to docker, overwrite the API version to match :/
+$ export DOCKER_API_VERSION=1.20
+# now retry, cuz yay it will work :)
+$ docker ps 
+```
+-->
+
+
+We also need to build clients for our Mac environment.  Your `oc` needs to know about things like `templateinstances`. 
+If you think the `oc` you already have (perhaps form homebrew) is current, you may be able to skip this. 
 ```bash
   $ OS_BUILD_ENV_PRESERVE=_output/local/bin/darwin/ hack/env OS_BUILD_PLATFORMS=darwin/amd64 make build WHAT=cmd/oc
 ```
 
-Next, enable the template service broker in the MasterConfig:
+
+Then edit your `.bash_profile` to update your path to this new binary:
+
+```bash 
+# check if you already have oc, you will want to be sure you know which oc you are using.
+# if you have an oc already, you should remove/unlink it, such as with `brew unlink openshift-cli` 
+# (depending on how it was installed)
+$ which oc
+# put this in your .bash_profile 
+# after the `make build WHAT=cmd/oc` above, the `oc` binary will be in this directory (on mac):
+# if you were previously using another oc, be sure this works!
+# for example, if you used oc via homebrew, run:  `brew unlink openshift-cli` (`brew link openshift-cli` later to repair)
+PATH=$PATH:/Users/bpeterse/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64  
+```
+
+Next, we will `oc cluster up` and enable the template service broker in the MasterConfig:
+
 ```bash
+  $ cd /path/to/openshift/origin
+  # per skuznets, we won't use --version=latest here.
   # make release creates images tagged `:latest` and with the SHA of the last commit
   # you may not want the PullAlways behavior from `:latest`, so instruct `cluster up`
   # to use the images tagged with the last SHA:
-  $ oc cluster up --version="$( git log -1 --pretty=%h )"
-  # exit the master-config.yml, which is in the `origin` container:
-  # `docker exec -it`  
-  $ docker exec --interactive --tty origin bash
-  $ cp /var/lib/origin/openshift.local.config/master/master-config.yaml{,.original}
-  $ openshift ex config patch /var/lib/origin/openshift.local.config/master/master-config.yaml.original --patch='{"enableTemplateServiceBroker": true}' > /var/lib/origin/openshift.local.config/master/master-config.yaml
-  $ exit
-  # restart the cluster from your host for the config change to take effect
+  $ oc cluster up --version="$(git log -1 --pretty=%h )" --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
+  # now, cluster down so we can update the config:
   $ oc cluster down
-  # currently not using  --metrics, building --version=<git-log-tag> will not be compatible with --metrics
-  $ oc cluster up --version="$( git log -1 --pretty=%h )" --use-existing-config
+  #
+  # Now, edit the master-config.yml.
+  # update enableTemplateServiceBroker: true (approx line 75)
+  $ vim $HOME/openshift.local.config/master/master-config.yaml
+  #
+  # restart the cluster from your host, using the new config 
+  $ oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
 ``` 
 
 now, reconcile cluster roles:
 
+
 ```bash
-  # we did not build the `openshift` binary or make the `oadm` symlink for brevity's sake
-  # before, so we will not have `oadm` on the local machine. We just use the one on the
-  # master container instead
-  # rather than `docker exec origin oadm policy reconcile-cluster-roles`
-  $ oc login -u system:admin
+  # `oc adm` is an alias to `oadm`.
+  # we did not build `cmd/oadm` when we build `cmd/oc`
+  # we could also docker exec openshift oadm policy reconcile-cluster-roles 
+  $ oc login -y system:admin
   $ oc adm policy reconcile-cluster-roles
 ```
 
