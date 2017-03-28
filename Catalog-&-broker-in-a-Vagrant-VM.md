@@ -102,7 +102,7 @@ Now, double check that things are running.
 - if its not, then:
 ```JavaScript 
 // from the usual directory, HOWEVER, you will need to tinker with your 
-// config.local.json:
+// config.local.json. I find it easier to swap your host like this:
 //var hostIP = '127.0.0.1';       // localhost
 var hostIP = '10.245.2.2';        // => if Vagrant
 // var hostIP = '172.30.0.0/16'   // => if Docker
@@ -132,6 +132,8 @@ var fullHost = hostIP + hostPort;
     },
     loggingURL: "",
     metricsURL: "https://metrics-openshift-infra." + hostIP + ".nip.io/hawkular/metrics",
+    // you need this:
+    // or things won't work!
     additionalServers: [{
       protocol: "https",
       hostPort: "apiserver-service-catalog." + hostIP + ".nip.io",
@@ -144,6 +146,6 @@ var fullHost = hostIP + hostPort;
     kubernetes: "dev-mode"
   };
 ```
-(https://apiserver-service-catalog.10.245.2.2.nip.io/ if in vagrant, etc. depending on how you are running)
+Once console is ok, check that you can hit the catalog directly (?) [https://apiserver-service-catalog.10.245.2.2.nip.io/](https://apiserver-service-catalog.10.245.2.2.nip.io/).
 
 
