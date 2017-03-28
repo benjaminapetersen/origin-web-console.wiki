@@ -63,11 +63,13 @@ $ oc cluster up --version="$(git log -1 --pretty=%h )" --host-config-dir=$HOME/o
 $ oc cluster down
 # edit the config file, updating enableTemplateServiceBroker from false to true:
 $ vim ~/openshift.local.config/master/master-config.yaml  
-# then, cluster it back up yo
+# then, cluster it back up
 $  oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes --routing-suffix=10.245.2.2.nip.io
-# NOTE: you may get a docker version error. Mine stated:
-#   WARNING: Docker version is 1.10.3, it needs to be >= 1.12.0
-# may have to resolve this if things are wonky
+# 
+# NOTE:
+# the flag --routing-suffix=10.245.2.2.nip.io
+# is necessary, but you will later have to check and see if the catalog picks it up.
+# if it does not, then you will have to edit your local /etc/hosts file to help overcome this flaw
 ```
 
 ## Now, do evil and dangerous things
@@ -134,11 +136,13 @@ var fullHost = hostIP + hostPort;
     },
     loggingURL: "",
     metricsURL: "https://metrics-openshift-infra." + hostIP + ".nip.io/hawkular/metrics",
-    // you need this:
-    // or things won't work!
+    // The additional servers stanza is essential.
+    //
     additionalServers: [{
       protocol: "https",
       hostPort: "apiserver-service-catalog." + hostIP + ".nip.io",
+      // or this, if you can't get the 
+      hostPort: "apiserver-service-catalog." + '127.0.0.1' + ".nip.io",
       prefix: "/apis"
     }]
   };
