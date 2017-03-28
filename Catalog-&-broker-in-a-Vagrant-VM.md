@@ -70,10 +70,12 @@ $  oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --
 # may have to resolve this if things are wonky
 ```
 
-## NOTE: we are currently not using the template broker, we are using the ups broker.... 
+## Short term: use the UPS broker
 
 ```bash
-# FIX THIS UP, but do these two first from teh CLI, then make the last in the web console
+# deploy the ups broker, 3 parts, in this order.
+# the first two can be done from the CLI,
+# the last part should be done from the web console.
 $ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-deployment.yaml
 # deployment "ups-broker" created
 $ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-service.yaml
