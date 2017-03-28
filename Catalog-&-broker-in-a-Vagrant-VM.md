@@ -74,9 +74,9 @@ $  oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --
 
 ```bash
 # FIX THIS UP, but do these two first from teh CLI, then make the last in the web console
-[vagrant@localhost origin]$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-deployment.yaml
-deployment "ups-broker" created
-[vagrant@localhost origin]$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-service.yaml
+$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-deployment.yaml
+# deployment "ups-broker" created
+$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-service.yaml
 ```
 
 The last is a cluster scoped resource. doesnt matter what project you create it in....
