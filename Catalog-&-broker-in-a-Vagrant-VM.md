@@ -14,6 +14,46 @@ $ vagrant up
 $ vagrant ssh 
 ```
 
+## Updating go
+
+Inside the VM, if go is out of date, time to update:
+
+```bash
+$ go version  
+# go version go1.6.2 linux/amd64  <-- if this is less than 1.7, and it is, gotta update
+# download a new tar, urls for file should be here: https://golang.org/doc/install?download=go1.8.linux-amd64.tar.gz
+$ wget https://storage.googleapis.com/golang/go1.8.linux-amd64.tar.gz
+# untar it, may need `sudo`
+$ tar -C /usr/local -xzf go1.8.linux-amd64.tar.gz
+# delete your old go, may need `sudo`
+$ which go
+$ rm /bin/go
+#
+# then update the $PATH in your base profile
+$ vim ~/.bash_profile
+# add this line:
+#  PATH=$PATH:/usr/local/go/bin
+# exit & ssh again to reload
+$ exit
+$ vagrant ssh
+# test if the new go shows up:
+$ which go
+$ go version
+```
+
+## make release
+ 
+Even with the above go in your `$PATH`, you'll have to fiddle with make release a bit.
+
+```bash 
+$ cd /data/src/github.com/openshift/origin
+# sudo won't use your .bash_profile
+$ sudo GOROOT=/usr/local/go/ PATH=$PATH:/usr/local/go/bin make release
+```
+
+## Onward...to things.
+
+
 
 
 
