@@ -81,8 +81,19 @@ $ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc
 $ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-service.yaml
 ```
 
-The last is a cluster scoped resource. doesnt matter what project you create it in....
-https://gist.github.com/spadgett/80f844c380b94e0adacfc614013bc774
+### Deploy the broker
+
+Finally, in any project in the console (the broker is cluster scoped, so it doesn't matter), navigate to the create 'from yaml' tab and paste in the following (or get it from this gist [ups-broker-broker.yaml](https://gist.github.com/spadgett/80f844c380b94e0adacfc614013bc774)) 
+
+```bash
+
+apiVersion: servicecatalog.k8s.io/v1alpha1
+kind: Broker
+metadata:
+  name: ups-broker
+spec:
+  url: http://ups-broker.ups-broker.svc.cluster.local
+```
 
 Then, in the service catalog project go to the controller manager, get its pod, look at the logs and look for these lines:
 
