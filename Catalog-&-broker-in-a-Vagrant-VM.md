@@ -82,6 +82,13 @@ deployment "ups-broker" created
 The last is a cluster scoped resource. doesnt matter what project you create it in....
 https://gist.github.com/spadgett/80f844c380b94e0adacfc614013bc774
 
+Then, in the service catalog project go to the controller manager, get its pod, look at the logs and look for these lines:
+
+```bash
+I0328 14:32:19.794825       1 controller.go:189] Successfully converted catalog payload from Broker ups-broker to service-catalog API
+I0328 14:32:19.795249       1 controller.go:192] Reconciling serviceClass user-provided-service (broker ups-broker)
+I0328 14:32:19.797452       1 controller.go:199] Reconciled serviceClass user-provided-service (broker ups-broker)
+```
 
 
 ## Now, do evil and dangerous things
