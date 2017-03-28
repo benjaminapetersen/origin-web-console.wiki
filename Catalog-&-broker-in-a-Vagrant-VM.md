@@ -100,7 +100,7 @@ spec:
   url: http://ups-broker.ups-broker.svc.cluster.local
 ```
 
-Then, in the service catalog project go to the controller manager, get its pod, look at the logs and look for these lines:
+Then, navigate to the `service-catalog` project in the console. Go to the controller manager (deployment), check its pod, look at the logs and look for these lines:
 
 ```bash
 1 controller.go:189] Successfully converted catalog payload from Broker ups-broker to service-catalog API
