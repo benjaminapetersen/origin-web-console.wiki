@@ -70,47 +70,6 @@ $  oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --
 # may have to resolve this if things are wonky
 ```
 
-## Short term: use the UPS broker
-
-```bash
-# create a project for the broker
-$ oc new-project ups-broker
-# deploy the ups broker, 3 parts, in this order.
-# the first two can be done from the CLI,
-# the last part should be done from the web console.
-$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-deployment.yaml -n ups-broker
-# deployment "ups-broker" created
-$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-service.yaml -n ups-broker
-```
-
-### Deploy the broker
-
-Finally, in any project in the console (the broker is cluster scoped, so it doesn't matter), navigate to the create 'from yaml' tab and paste in the following (or get it from this gist [ups-broker-broker.yaml](https://gist.github.com/spadgett/80f844c380b94e0adacfc614013bc774)) 
-
-```yaml
-# note: its prob best to get it form the gist in case things change
-# this is listed as the first item of 3.  Be sure you ran the above 2
-# commands against the 2nd and 3rd items in the gist, which are the 
-# Deployment and the Service.  They should be 
-apiVersion: servicecatalog.k8s.io/v1alpha1
-kind: Broker
-metadata:
-  name: ups-broker
-spec:
-  url: http://ups-broker.ups-broker.svc.cluster.local
-```
-
-Then, navigate to the `service-catalog` project in the console. Go to the controller manager (deployment), check its pod, look at the logs and look for these lines:
-
-```bash
-1 controller.go:189] Successfully converted catalog payload from Broker ups-broker to service-catalog API
-1 controller.go:192] Reconciling serviceClass user-provided-service (broker ups-broker)
-1 controller.go:199] Reconciled serviceClass user-provided-service (broker ups-broker)
-```
-
-Then, you will need to have the web console catalog running locally so that you can see what is in the catalog so that you can see what you have to provision.
-
-
 ## Now, do evil and dangerous things
 
 Allow `system:unauthenticated` access to the template broker. Yup.  Bad.
@@ -198,3 +157,45 @@ Once console is ok, check that you can hit the catalog directly (?) [https://api
 oc login -u system:admin
 oc adm policy add-cluster-role-to-user admin system:serviceaccount:service-catalog:default
 ```
+
+
+## Short term: use the UPS broker
+
+```bash
+# create a project for the broker
+$ oc new-project ups-broker
+# deploy the ups broker, 3 parts, in this order.
+# the first two can be done from the CLI,
+# the last part should be done from the web console.
+$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-deployment.yaml -n ups-broker
+# deployment "ups-broker" created
+$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-service.yaml -n ups-broker
+```
+
+### Deploy the broker
+
+Finally, in any project in the console (the broker is cluster scoped, so it doesn't matter), navigate to the create 'from yaml' tab and paste in the following (or get it from this gist [ups-broker-broker.yaml](https://gist.github.com/spadgett/80f844c380b94e0adacfc614013bc774)) 
+
+```yaml
+# note: its prob best to get it form the gist in case things change
+# this is listed as the first item of 3.  Be sure you ran the above 2
+# commands against the 2nd and 3rd items in the gist, which are the 
+# Deployment and the Service.  They should be 
+apiVersion: servicecatalog.k8s.io/v1alpha1
+kind: Broker
+metadata:
+  name: ups-broker
+spec:
+  url: http://ups-broker.ups-broker.svc.cluster.local
+```
+
+Then, navigate to the `service-catalog` project in the console. Go to the controller manager (deployment), check its pod, look at the logs and look for these lines:
+
+```bash
+1 controller.go:189] Successfully converted catalog payload from Broker ups-broker to service-catalog API
+1 controller.go:192] Reconciling serviceClass user-provided-service (broker ups-broker)
+1 controller.go:199] Reconciled serviceClass user-provided-service (broker ups-broker)
+```
+
+Then, you will need to have the web console catalog running locally so that you can see what is in the catalog so that you can see what you have to provision.
+
