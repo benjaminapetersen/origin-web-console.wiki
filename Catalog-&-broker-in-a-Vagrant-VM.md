@@ -70,6 +70,11 @@ $  oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --
 # may have to resolve this if things are wonky
 ```
 
+## NOTE: we are currently not using the template broker, we are using the ups broker.... 
+
+TODO: ask Sam for gist
+
+
 ## Now, do evil and dangerous things
 
 Allow system:unauthenticated access to the template broker. Yup.  Bad.
