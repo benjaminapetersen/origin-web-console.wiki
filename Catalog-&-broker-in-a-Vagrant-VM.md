@@ -215,5 +215,26 @@ Then, navigate to the `service-catalog` project in the console. Go to the contro
 1 controller.go:199] Reconciled serviceClass user-provided-service (broker ups-broker)
 ```
 
-Then, you will need to have the web console catalog running locally so that you can see what is in the catalog so that you can see what you have to provision.
+## The origin-web-catalog 
+
+Fork & clone the catalog to a directory on your local machine.  
+
+```
+/origin-web-console
+/origin-web-catalog 
+```
+
+CD into the catalog and follow the [quick start](https://github.com/openshift/origin-web-catalog#quick-start) from the `README`.  It is essentially this:
+
+```bash 
+# install the dependencies with npm and bower
+$ npm install
+$ bower install
+
+# build the library
+$ npm run build
+
+# run the server
+$ npm run start
+```
 
