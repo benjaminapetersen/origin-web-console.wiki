@@ -141,7 +141,10 @@ var fullHost = hostIP + hostPort;
     additionalServers: [{
       protocol: "https",
       hostPort: "apiserver-service-catalog." + hostIP + ".nip.io",
-      // or this, if you can't get the 
+      // or this, if you can't get the --routing-suffix=10.245.2.2.nip.io to work properly:
+      // if you use this host port, then you need to add a line or two in your /etc/hosts file 
+      // on your local machine (not the vagrant machine).  
+      // instructions are below 
       hostPort: "apiserver-service-catalog." + '127.0.0.1' + ".nip.io",
       prefix: "/apis"
     }]
@@ -153,6 +156,15 @@ var fullHost = hostIP + hostPort;
   };
 ```
 Once console is ok, check that you can hit the catalog directly (?) [https://apiserver-service-catalog.10.245.2.2.nip.io/](https://apiserver-service-catalog.10.245.2.2.nip.io/).
+
+If you can't hit the catalog properly, or if it is listed with a `127.0.0.1` IP address for the route, then edit your `/etc/hosts` file:
+
+```bash
+# /etc/hosts
+# service catalog stuff
+10.245.2.2 apiserver-service-catalog.10.245.2.2.nip.io
+10.245.2.2 apiserver-service-catalog.127.0.0.1.nip.io
+```
 
 
 ## Perms so the catalog can talk to the API
