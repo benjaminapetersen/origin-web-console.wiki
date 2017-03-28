@@ -248,8 +248,8 @@ You will want a similar `config.local.js` as is used for the `openshift-web-cons
 // ORIGIN-WEB-CATALOG
 //
 //var hostIP = '127.0.0.1';       // localhost
-//var hostIP = 'localhost';         // localhost
-// var hostIP = '10.0.2.2';       // i forget...
+//var hostIP = 'localhost';       // localhost
+// var hostIP = '10.0.2.2';       
 var hostIP = '10.245.2.2';        // => if Vagrant
 // var hostIP = '172.30.0.0/16'   // => if Docker
 var hostPort = ':8443';
