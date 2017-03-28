@@ -90,6 +90,60 @@ $ oc new-project service-catalog
 
 ## Deploy the catalog template
 
-Use [this file](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd) to deploy the service catalog, either via the web console, or `oc create -f` with [the raw version](https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/518ffcd3139671f04aad9f21342f845c992f5543/gistfile1.txt)
+Use [this file](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd) to deploy the service catalog, either via the web console, or `oc create -f` with [the raw version](https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/518ffcd3139671f04aad9f21342f845c992f5543/gistfile1.txt).
+
+```bash 
+$ oc create -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/518ffcd3139671f04aad9f21342f845c992f5543/gistfile1.txt
+```
+
+Now, double check that things are running.  
+
+- visit the [web console](https://localhost:9000)
+- if its not, then:
+```JavaScript 
+// from the usual directory, HOWEVER, you will need to tinker with your 
+// config.local.json:
+//var hostIP = '127.0.0.1';       // localhost
+var hostIP = '10.245.2.2';        // => if Vagrant
+// var hostIP = '172.30.0.0/16'   // => if Docker
+var hostPort = ':8443';
+var fullHost = hostIP + hostPort;
+
+  window.OPENSHIFT_CONFIG = {
+    apis: {
+      hostPort: fullHost,
+      prefix: "/apis"
+    },
+    api: {
+      openshift: {
+        hostPort: fullHost,
+        prefix: "/oapi"
+      },
+      k8s: {
+        hostPort: fullHost,
+        prefix: "/api"
+      }
+    },
+    auth: {
+      oauth_authorize_uri: 'https://' + fullHost + "/oauth/authorize",
+      oauth_redirect_base: "https://localhost:9000/dev-console",
+      oauth_client_id: "openshift-web-console",
+      logout_uri: ""
+    },
+    loggingURL: "",
+    metricsURL: "https://metrics-openshift-infra." + hostIP + ".nip.io/hawkular/metrics",
+    additionalServers: [{
+      protocol: "https",
+      hostPort: "apiserver-service-catalog." + hostIP + ".nip.io",
+      prefix: "/apis"
+    }]
+  };
+
+  window.OPENSHIFT_VERSION = {
+    openshift: "dev-mode",
+    kubernetes: "dev-mode"
+  };
+```
+(https://apiserver-service-catalog.10.245.2.2.nip.io/ if in vagrant, etc. depending on how you are running)
 
 
