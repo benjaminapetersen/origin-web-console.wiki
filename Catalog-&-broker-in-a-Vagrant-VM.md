@@ -242,3 +242,56 @@ $ npm run build
 $ npm run start
 ```
 
+You will want a similar `config.local.js` as is used for the `openshift-web-console`:
+
+```JavaScript 
+// ORIGIN-WEB-CATALOG
+//
+//var hostIP = '127.0.0.1';       // localhost
+//var hostIP = 'localhost';         // localhost
+// var hostIP = '10.0.2.2';       // i forget...
+var hostIP = '10.245.2.2';        // => if Vagrant
+// var hostIP = '172.30.0.0/16'   // => if Docker
+var hostPort = ':8443';
+var fullHost = hostIP + hostPort;
+window.DEV_SERVER_PORT = 9001;
+
+window.OPENSHIFT_CONFIG = {
+  apis: {
+    hostPort: fullHost,
+    prefix: "/apis"
+  },
+  api: {
+    openshift: {
+      hostPort: fullHost,
+      prefix: "/oapi"
+    },
+    k8s: {
+      hostPort: fullHost,
+      prefix: "/api"
+    }
+  },
+  additionalServers: [{
+    protocol: "https",
+    // when in Vagrant, hostIP may not work if the --routing-suffix=10.245.2.2.nip.io
+    // didn't take effect on `oc cluster up`. In that case, you will prob have to use
+    // 127.0.0.1 and update your local machine `/etc/hosts` file
+    hostPort: "apiserver-service-catalog." + '127.0.0.1' + ".nip.io",
+    prefix: "/apis"
+  }],
+  auth: {
+    oauth_authorize_uri: 'https://' + fullHost + "/oauth/authorize",
+    oauth_redirect_base: "https://localhost:" + window.DEV_SERVER_PORT,
+    oauth_client_id: "openshift-web-console",
+    logout_uri: ""
+  },
+  loggingURL: "",
+  metricsURL: ""
+};
+
+window.OPENSHIFT_VERSION = {
+  openshift: "dev-mode",
+  kubernetes: "dev-mode"
+};
+
+```
