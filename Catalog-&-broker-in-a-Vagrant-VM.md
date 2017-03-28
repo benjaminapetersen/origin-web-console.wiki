@@ -177,6 +177,8 @@ oc adm policy add-cluster-role-to-user admin system:serviceaccount:service-catal
 
 ## Short term: use the UPS broker
 
+The 3 components for the broker are in `yaml` files [in this gist](https://gist.github.com/spadgett/80f844c380b94e0adacfc614013bc774).
+
 ```bash
 # create a project for the broker
 $ oc new-project ups-broker
