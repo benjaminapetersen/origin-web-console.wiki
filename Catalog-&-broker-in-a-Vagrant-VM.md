@@ -90,6 +90,8 @@ I0328 14:32:19.795249       1 controller.go:192] Reconciling serviceClass user-p
 I0328 14:32:19.797452       1 controller.go:199] Reconciled serviceClass user-provided-service (broker ups-broker)
 ```
 
+Then, you will need to have the web console catalog running locally so that you can see what is in the catalog so that you can see what you have to provision.
+
 
 ## Now, do evil and dangerous things
 
