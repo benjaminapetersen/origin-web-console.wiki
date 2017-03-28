@@ -113,7 +113,7 @@ Then, you will need to have the web console catalog running locally so that you 
 
 ## Now, do evil and dangerous things
 
-Allow system:unauthenticated access to the template broker. Yup.  Bad.
+Allow `system:unauthenticated` access to the template broker. Yup.  Bad.
 
 ```bash
 # not in a real env
