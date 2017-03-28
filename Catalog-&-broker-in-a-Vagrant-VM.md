@@ -51,7 +51,27 @@ $ cd /data/src/github.com/openshift/origin
 $ sudo GOROOT=/usr/local/go/ PATH=$PATH:/usr/local/go/bin make release
 ```
 
-## Onward...to things.
+## Clustering up
+
+```bash
+# cluster up, creating a new config
+$ mkdir ~/openshift.local.{config,volumes,etcd}
+# we dont want the existing $KUBECONFIG, as we will change the config file location:
+$ unset KUBECONFIG
+$ oc cluster up --version="$(git log -1 --pretty=%h )" --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
+# then cluster down
+$ oc cluster down
+# edit the config file, updating enableTemplateServiceBroker from false to true:
+$ vim ~/openshift.local.config/master/master-config.yaml  
+# then, cluster it back up yo
+$  oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
+# NOTE: you may get a docker version error. Mine stated:
+#   WARNING: Docker version is 1.10.3, it needs to be >= 1.12.0
+# may have to resolve this if things are wonky
+```
+
+
+
 
 
 
