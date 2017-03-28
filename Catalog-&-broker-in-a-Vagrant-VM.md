@@ -1,5 +1,24 @@
 Based on [Running the catalog with the template broker](https://github.com/spadgett/origin-web-catalog/wiki/Running-the-Catalog-with-the-Template-Broker), which is related to [wip catalog & template broker](https://github.com/benjaminapetersen/origin-web-console/wiki/WIP-Deprecated:-Template-service-broker-(local-docker,-UI-team-specific)).
 
+## Vagrant up
+
+This guide assumes you have previously used Vagrant via something like the [contributing doc](https://github.com/openshift/origin/blob/master/CONTRIBUTING.adoc#develop-on-virtual-machine-using-vagrant).
+
+If you haven't recently, its time to get a clean fedora inst:
+
+```bash
+$ cd /go/src/github.com/openshift/origin
+$ vagrant box remove fedora_inst
+$ vagrant up 
+# lots happens...
+$ vagrant ssh 
+```
+
+
+
+
+
+
 ## Build and run origin
 
 You'll need to run with latest `origin/master` to have the template broker. These instructions assume you're using `oc cluster up` and already have `oc` in your `PATH`.
