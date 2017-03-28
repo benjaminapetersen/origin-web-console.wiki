@@ -70,7 +70,16 @@ $  oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --
 # may have to resolve this if things are wonky
 ```
 
+## Now, do evil and dangerous things
 
+Allow system:unauthenticated access to the template broker. Yup.  Bad.
+
+```bash
+# not in a real env
+$ oc login -u system:admin
+$ oc adm policy reconcile-cluster-roles --confirm
+$ oc adm policy add-cluster-role-to-group templateservicebroker-client system:unauthenticated
+```
 
 
 
