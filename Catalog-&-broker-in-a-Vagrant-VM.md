@@ -81,7 +81,12 @@ $ oc adm policy reconcile-cluster-roles --confirm
 $ oc adm policy add-cluster-role-to-group templateservicebroker-client system:unauthenticated
 ```
 
+## Create a service catalog project
 
+```bash
+$ oc login -u developer -p developer
+$ oc new-project service-catalog
+```
 
 
 
