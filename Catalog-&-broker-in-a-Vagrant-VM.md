@@ -58,7 +58,7 @@ $ sudo GOROOT=/usr/local/go/ PATH=$PATH:/usr/local/go/bin make release
 $ mkdir ~/openshift.local.{config,volumes,etcd}
 # we dont want the existing $KUBECONFIG, as we will change the config file location:
 $ unset KUBECONFIG
-$ oc cluster up --version="$(git log -1 --pretty=%h )" --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes
+$ oc cluster up --version="$(git log -1 --pretty=%h )" --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes --routing-suffix=10.245.2.2.nip.io
 # then cluster down
 $ oc cluster down
 # edit the config file, updating enableTemplateServiceBroker from false to true:
