@@ -149,3 +149,8 @@ var fullHost = hostIP + hostPort;
 Once console is ok, check that you can hit the catalog directly (?) [https://apiserver-service-catalog.10.245.2.2.nip.io/](https://apiserver-service-catalog.10.245.2.2.nip.io/).
 
 
+## The broker
+
+After this, you will want to deploy the broker from within the web console.  There are other ways to do it, but they are currently messy.  Get [this yaml file](https://gist.github.com/spadgett/5706a3bf284a24775c4b4f35f91b1dcc), navigate to the create page, and give it a go.
+
+And..... it dont work for me at this point because the catalog is janky and I can't hit it directly above, and i think that the `additionalServers` is causing the console to freak out.
