@@ -154,3 +154,7 @@ Once console is ok, check that you can hit the catalog directly (?) [https://api
 After this, you will want to deploy the broker from within the web console.  There are other ways to do it, but they are currently messy.  Get [this yaml file](https://gist.github.com/spadgett/5706a3bf284a24775c4b4f35f91b1dcc), navigate to the create page, and give it a go.
 
 And..... it dont work for me at this point because the catalog is janky and I can't hit it directly above, and i think that the `additionalServers` is causing the console to freak out.
+
+## Build the web console catalog 
+
+If all is well, go back to [this doc](https://github.com/spadgett/origin-web-catalog/wiki/Running-the-Catalog-with-the-Template-Broker), scroll to the bottom & follow the last bit of instructions to build & run the web console catalog.
