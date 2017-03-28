@@ -227,6 +227,10 @@ Fork & clone the catalog to a directory on your local machine.
 CD into the catalog and follow the [quick start](https://github.com/openshift/origin-web-catalog#quick-start) from the `README`.  It is essentially this:
 
 ```bash 
+# in vagrant, patch the oauth client:
+$ oc login -u system:admin
+$ oc patch oauthclient/openshift-web-console -p '{"redirectURIs":["https://localhost:9001/"]}'
+
 # install the dependencies with npm and bower
 $ npm install
 $ bower install
