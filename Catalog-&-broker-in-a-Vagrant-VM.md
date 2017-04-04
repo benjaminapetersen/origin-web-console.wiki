@@ -166,7 +166,6 @@ If you can't hit the catalog properly, or if it is listed with a `127.0.0.1` IP 
 10.245.2.2 apiserver-service-catalog.127.0.0.1.nip.io
 ```
 
-
 ## Perms so the catalog can talk to the API
 
 ```bash
