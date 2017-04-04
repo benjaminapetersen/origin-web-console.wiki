@@ -294,3 +294,18 @@ window.OPENSHIFT_VERSION = {
 };
 
 ```
+
+
+## Visit the catalog urls to accept the certs in your browser, else you will not be able to load the console or the catalog.
+
+```
+# example path:
+# swap the IP address portion based on what you have set for your host
+https://apiserver-service-catalog.127.0.0.1.nip.io/
+# while you are here, visit the metrics url as well
+https://metrics-openshift-infra.10.245.2.2.nip.io/hawkular/metrics
+```
+
+## Troubleshooting
+
+If the catalog or console do not load, you may have to comment out the `additionalServers` block in your config, load the application, then visit the `hostPort` of the server block manually in your browser with an `https`.  Accept the cert, then uncomment the `additionalServiers` and reload the page. 
