@@ -324,6 +324,10 @@ Alternatively, you can do this from the CLI:
 $ oc adm policy add-cluster-role-to-user admin system:serviceaccounts:service-catalog:default -n <your-project-name>
 ```
 
-## Troubleshooting
+## Fixing that annoying redirect loop that prevents login
 
 If the catalog or console do not load, you may have to comment out the `additionalServers` block in your config, load the application, then visit the `hostPort` of the server block manually in your browser with an `https`.  Accept the cert, then uncomment the `additionalServiers` and reload the page. 
+
+## Creating instances
+
+Currently, you will have to have an instance of the `origin-web-catalog` running, which should see the same list of projects as your `origin-web-console`.  It should also see the `ServiceClasses` made available through the Catalog.  Find the `user-provided-service` and provision it within the project desired.
