@@ -180,6 +180,7 @@ The 3 components for the broker are in `yaml` files [in this gist](https://gist.
 
 ```bash
 # create a project for the broker
+$ oc login -u developer -p developer
 $ oc new-project ups-broker
 # deploy the ups broker, 3 parts, in this order.
 # the first two can be done from the CLI,
