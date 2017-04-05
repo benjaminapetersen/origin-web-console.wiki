@@ -306,6 +306,22 @@ https://apiserver-service-catalog.127.0.0.1.nip.io/
 https://metrics-openshift-infra.10.245.2.2.nip.io/hawkular/metrics
 ```
 
+## Fix the catalog service account
+
+In order to get bindings to work properly, you will have to update the permission on the `default` service account in your `service-catalog` project.  This must be done from within the project you are working on (you are granting permissions across projects). 
+
+1. Navigate to `<your-current-project>/membership`
+1. Click the `Service Accounts` tab and select `Edit`
+1. Add a new row.  Choose namespace `service-catalog` and account `default`, then choose `admin` from the role picker. Add.
+
+Alternatively, you can do this from the CLI:
+
+```bash
+# system:serviceaccounts:service-catalog:default is system:serviceaccounts:<your-catalog-project>:default 
+# if the project has been named something other than `service-catalog`
+$ oc adm policy add-cluster-role-to-user admin system:serviceaccounts:service-catalog:default -n <your-project-name>
+```
+
 ## Troubleshooting
 
 If the catalog or console do not load, you may have to comment out the `additionalServers` block in your config, load the application, then visit the `hostPort` of the server block manually in your browser with an `https`.  Accept the cert, then uncomment the `additionalServiers` and reload the page. 
