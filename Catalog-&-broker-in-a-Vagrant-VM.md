@@ -195,10 +195,11 @@ $ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc
 Finally, in any project in the console (the broker is cluster scoped, so it doesn't matter), navigate to the create 'from yaml' tab and paste in the following (or get it from this gist [ups-broker-broker.yaml](https://gist.github.com/spadgett/80f844c380b94e0adacfc614013bc774)) 
 
 ```yaml
-# note: its prob best to get it form the gist in case things change
-# this is listed as the first item of 3.  Be sure you ran the above 2
-# commands against the 2nd and 3rd items in the gist, which are the 
-# Deployment and the Service.  They should be 
+# Step 3
+# Run the above 2 commands first
+# It is recommended to get this YAML from the actual GIST in case something is updated
+# Finally, paste it in the YAML tab of the web console, do not create -f from the CLI, 
+# currently openshift does not recognize the kind Broker. :/
 apiVersion: servicecatalog.k8s.io/v1alpha1
 kind: Broker
 metadata:
