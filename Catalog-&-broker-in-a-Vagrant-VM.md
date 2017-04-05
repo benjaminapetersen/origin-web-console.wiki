@@ -333,3 +333,19 @@ $ oc adm policy add-cluster-role-to-user admin system:serviceaccounts:service-ca
 ## Creating instances
 
 Currently, you will have to have an instance of the `origin-web-catalog` running, which should see the same list of projects as your `origin-web-console`.  It should also see the `ServiceClasses` made available through the Catalog.  Find the `user-provided-service` and provision it within the project desired.
+
+## Creating bindings
+
+Once you have created an instance (via the `origin-web-catalog`) in your project, you can create a binding in your project by using the `import YAML` tab with something like the following:
+
+```yaml
+apiVersion: servicecatalog.k8s.io/v1alpha1
+kind: Binding
+metadata:
+  name: some-binding-7                 # give it a unique name
+spec:
+  instanceRef:
+    name: user-provided-service-mgg09  # this should match an actual instance name
+  secretName: some-binding-7-secret    # this will name the created secret, recommend match to metadata.name above for now
+
+```
