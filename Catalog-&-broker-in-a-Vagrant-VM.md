@@ -326,7 +326,9 @@ $ oc adm policy add-cluster-role-to-user admin system:serviceaccounts:service-ca
 
 ## Fixing that annoying redirect loop that prevents login
 
-If the catalog or console do not load, you may have to comment out the `additionalServers` block in your config, load the application, then visit the `hostPort` of the server block manually in your browser with an `https`.  Accept the cert, then uncomment the `additionalServiers` and reload the page. 
+1. If the catalog or console do not load, you may have to comment out the `additionalServers` block in your config, load the application, then visit the `hostPort` of the server block manually in your browser with an `https`.  Accept the cert, then uncomment the `additionalServiers` and reload the page. 
+
+1. If things still do not load, check your `config.js` or `config.local.js` and make sure the `auth.oauth_redirect_base` is correct.  The web console adds `/dev-console`, but the catalog does not.  A copy-paste error can cause problems here.
 
 ## Creating instances
 
