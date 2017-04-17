@@ -330,6 +330,20 @@ $ oc adm policy add-cluster-role-to-user admin system:serviceaccounts:service-ca
 
 1. If things still do not load, check your `config.js` or `config.local.js` and make sure the `auth.oauth_redirect_base` is correct.  The web console adds `/dev-console`, but the catalog does not.  A copy-paste error can cause problems here.
 
+## Fixing metrics
+
+If metrics do not start, your images are likely out of date & not updating on their own. Do the following:
+
+```bash
+# add the `admin` role to your current user (`developer` here)
+$ oc login -u system:admin
+$ oc policy add-role-to-user admin developer -n openshift-infra
+# this will let you see if there are issues in the openshift-infra project, which owns metrics
+# likely you just need to pull new images:
+# which should resolve issues.
+$ docker pull openshift/origin-metrics-hawkular-metrics
+```
+
 ## Creating instances
 
 Currently, you will have to have an instance of the `origin-web-catalog` running, which should see the same list of projects as your `origin-web-console`.  It should also see the `ServiceClasses` made available through the Catalog.  Find the `user-provided-service` and provision it within the project desired.
