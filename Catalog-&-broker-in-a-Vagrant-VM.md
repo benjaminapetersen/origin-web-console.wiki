@@ -330,6 +330,17 @@ $ oc adm policy add-cluster-role-to-user admin system:serviceaccounts:service-ca
 
 1. If things still do not load, check your `config.js` or `config.local.js` and make sure the `auth.oauth_redirect_base` is correct.  The web console adds `/dev-console`, but the catalog does not.  A copy-paste error can cause problems here.
 
+## Fixing Catalog Cert Errors
+
+If your catalog won't run, check the logs on the pod.  If you see certificate errors, you may need to swap the version.  `Edit YAML` from the dropdown then update:
+
+```yaml
+# from this:
+image: 'quay.io/kubernetes-service-catalog/apiserver:canary'
+# to this:
+image: 'quay.io/kubernetes-service-catalog/apiserver:v0.0.3'
+```
+
 ## Fixing metrics
 
 If metrics do not start, your images are likely out of date & not updating on their own. Do the following:
