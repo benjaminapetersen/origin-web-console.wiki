@@ -338,7 +338,7 @@ If your catalog won't run, check the logs on the pod.  If you see certificate er
 # from this:
 image: 'quay.io/kubernetes-service-catalog/apiserver:canary'
 # to this:
-image: 'quay.io/kubernetes-service-catalog/apiserver:v0.0.3'
+image: 'quay.io/kubernetes-service-catalog/apiserver:v0.0.3' # or a more current version that isn't broken!
 ```
 
 ## Fixing metrics
