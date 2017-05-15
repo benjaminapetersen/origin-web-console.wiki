@@ -105,7 +105,7 @@ $ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31dd
 Now, double check that things are running.  
 
 - visit the [web console](https://localhost:9000)
-- if its not, then:
+- if its not, then ensure your console config is setup correctly.  Here is an example with some comments:
 ```JavaScript 
 // from the usual directory, HOWEVER, you will need to tinker with your 
 // config.local.json. I find it easier to swap your host like this:
