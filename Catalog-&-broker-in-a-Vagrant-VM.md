@@ -374,3 +374,10 @@ spec:
   secretName: some-binding-7-secret    # this will name the created secret, recommend match to metadata.name above for now
 
 ```
+## Updating a local `oc` w/o having to rebuild all of openshift
+
+[This gist](https://gist.github.com/jwforres/ed0e9effa3e677a4efb101655498a867) uses this method:
+
+`OS_DEBUG=true OS_BUILD_ENV_PRESERVE=_output/local/bin hack/env OS_BUILD_PLATFORMS=darwin/amd64 hack/build-go.sh cmd/oc`
+
+Do note that this builds `oc` in a `docker` container.  Doesn't relate to Vagrant.
