@@ -49,8 +49,11 @@ Even with the above go in your `$PATH`, you'll have to fiddle with make release 
 $ cd /data/src/github.com/openshift/origin
 # sudo won't use your .bash_profile
 $ sudo GOROOT=/usr/local/go/ PATH=$PATH:/usr/local/go/bin make release
+#
+# Alt:
 # if you want to rebuild oc only (much faster):
 $ sudo GOROOT=/usr/local/go/ PATH=$PATH:/usr/local/go/bin hack/build-go.sh cmd/oc
+$ docker pull openshift/origin:latest
 ```
 
 ## Clustering up
