@@ -63,18 +63,22 @@ $ docker pull openshift/origin:latest
 $ mkdir ~/openshift.local.{config,volumes,etcd}
 # we dont want the existing $KUBECONFIG, as we will change the config file location:
 $ unset KUBECONFIG
-$ oc cluster up --version="$(git log -1 --pretty=%h )" --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes --routing-suffix=10.245.2.2.nip.io
+$ oc cluster up --version=latest --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes --routing-suffix=10.245.2.2.nip.io
 # then cluster down
 $ oc cluster down
 # edit the config file, updating enableTemplateServiceBroker from false to true:
 $ vim ~/openshift.local.config/master/master-config.yaml  
 # then, cluster it back up
-$  oc cluster up --version="$(git log -1 --pretty=%h )" --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes --routing-suffix=10.245.2.2.nip.io
+$  oc cluster up --version=latest --use-existing-config --host-config-dir=$HOME/openshift.local.config --host-data-dir=$HOME/openshift.local.etcd --host-pv-dir=$HOME/openshift.local.volumes --routing-suffix=10.245.2.2.nip.io
 # 
 # NOTE:
 # the flag --routing-suffix=10.245.2.2.nip.io
 # is necessary, but you will later have to check and see if the catalog picks it up.
 # if it does not, then you will have to edit your local /etc/hosts file to help overcome this flaw
+#
+# NOTE: 
+# --version=latest is likely sufficient, unless you really need to pin to a particular commit, then:
+# --version="$(git log -1 --pretty=%h )"
 ```
 
 ## Now, do evil and dangerous things
