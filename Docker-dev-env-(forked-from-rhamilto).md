@@ -72,7 +72,11 @@ com/docker-for-mac/#/what-to-know-before-you-install).
 
  ```
   # the --use-existing-config flag is optional
-  $ oc cluster up --metrics --version=latest --use-existing-config
+  # --version=latest is ideal, but we find that in dev things break
+  # --use-existing-config is essential between cluster down / cluster up, if you want to save state
+  # --host-data-dir is helpful so you can manipulate files between cluster down / cluster up
+  $ oc cluster up --metrics --version=latest --use-existing-config --host-data-dir=/Users/bpeterse/go/data
+
  ```
 
  To stop your cluster, run:
