@@ -110,17 +110,17 @@ com/docker-for-mac/#/what-to-know-before-you-install).
 # create directories for persistence
 $ mkdir ~/go/data/openshift.local.{config,volumes,etcd}
 # cluster up for defaults (we will then cluster down & edit)
-$ oc cluster up --version=v3.6.0-alpha.1 --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd --host-pv-dir=$HOME/go/data/openshift.local.volumes --routing-suffix=10.245.2.2.nip.io
+$ oc cluster up --version=v3.6.0-alpha.1 --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd --host-pv-dir=$HOME/go/data/openshift.local.volumes 
 # cluster down
 $ oc cluster down
 # edit the config file, updating enableTemplateServiceBroker from false to true:
 $ vim ~/openshift.local.config/master/master-config.yaml  
 # then, cluster it back up
-$  oc cluster up --version=v3.6.0-alpha.1 --use-existing-config --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd --host-pv-dir=$HOME/go/data/openshift.local.volumes --routing-suffix=10.245.2.2.nip.io
+$  oc cluster up --version=v3.6.0-alpha.1 --use-existing-config --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd --host-pv-dir=$HOME/go/data/openshift.local.volumes 
 # 
 # NOTE:
 # the flag --routing-suffix=10.245.2.2.nip.io
-# is necessary, but you will later have to check and see if the catalog picks it up.
+# can be used as a hack to fix metrics if you have issues
 # if it does not, then you will have to edit your local /etc/hosts file to help overcome this flaw
 #
 # NOTE: 
