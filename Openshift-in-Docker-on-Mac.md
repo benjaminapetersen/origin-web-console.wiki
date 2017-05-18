@@ -1,4 +1,6 @@
-## Setting up a dev environment using Docker for Mac and `oc cluster up`
+# Setting up a dev environment using Docker for Mac and `oc cluster up`
+
+## Install Docker for Mac
 
 1. Install [Docker for Mac v1.12.1](https://download.docker.com/mac/stable/1.12.1.12133/Docker.dmg) making sure you meet the [prerequisites](https://docs.docker.
 com/docker-for-mac/#/what-to-know-before-you-install).
@@ -36,6 +38,8 @@ com/docker-for-mac/#/what-to-know-before-you-install).
       $ brew install socat
       ```
 
+## Install the OC binary
+
 1. Install the `oc` binary 
 
    * by building `oc` locally (recommended so you have the latest)
@@ -68,6 +72,8 @@ com/docker-for-mac/#/what-to-know-before-you-install).
 
      > Please be aware that the 'oc cluster' set of commands are only available in the 1.3+ or newer releases.
 
+## Cluster up
+
 1. Open a new Terminal window (so the changes from the previous step are loaded) and run
 
  ```
@@ -84,6 +90,8 @@ com/docker-for-mac/#/what-to-know-before-you-install).
  ```
   $ oc cluster down
  ```
+
+## Run the Web Console
 
 1. Within your [origin-web-console](https://github.com/openshift/origin-web-console) fork, create or edit `app/config.local.js` with the following contents:
 
