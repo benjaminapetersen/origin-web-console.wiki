@@ -63,7 +63,7 @@ com/docker-for-mac/#/what-to-know-before-you-install).
   # move the file around
   $ sudo nano ~/.bash_profile
   # Add the following, using your correct `oc` binary path
-  $ export PATH=$PATH:/Users/bpeterse/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64 
+  $ export PATH=$PATH:~/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64 
 ```
 
    * OR using homebrew with: `brew install openshift-cli`
@@ -81,7 +81,7 @@ com/docker-for-mac/#/what-to-know-before-you-install).
   # --version=latest is ideal, but we find that in dev things break
   # --use-existing-config is essential between cluster down / cluster up, if you want to save state
   # --host-data-dir is helpful so you can manipulate files between cluster down / cluster up
-  $ oc cluster up --metrics --version=v3.6.0-alpha.1 --use-existing-config --host-data-dir=/Users/bpeterse/go/data
+  $ oc cluster up --metrics --version=v3.6.0-alpha.1 --use-existing-config --host-data-dir=~/go/data
   #
   # Be mindful of output, you will need this info later to ensure the web console can talk to the server:
   # 
@@ -103,6 +103,14 @@ com/docker-for-mac/#/what-to-know-before-you-install).
  ```bash
   $ oc cluster down
  ```
+
+## Running the Catalog & Broker
+
+```bash
+# cluster up, creating a new config
+$ mkdir ~/go/data/openshift.local.{config,volumes,etcd}
+```
+
 
 ## Run the Web Console
 
