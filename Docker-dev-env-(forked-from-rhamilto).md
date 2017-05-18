@@ -59,7 +59,7 @@ com/docker-for-mac/#/what-to-know-before-you-install).
   # move the file around
   $ sudo nano ~/.bash_profile
   # Add the following, using your correct `oc` binary path
-  $ export PATH=$PATH:/Users/rhamilto/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64 
+  $ export PATH=$PATH:/Users/bpeterse/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64 
 ```
 
    * OR using homebrew with: `brew install openshift-cli`
