@@ -1,8 +1,15 @@
 ## Setting up a dev environment using Docker for Mac and `oc cluster up`
 
+1. Install [Docker for Mac v1.12.1](https://download.docker.com/mac/stable/1.12.1.12133/Docker.dmg) making sure you meet the [prerequisites](https://docs.docker.com/docker-for-mac/#/what-to-know-before-you-install).
+
+   > *Do not* update Docker past v1.12.x as there are known compatibility issues
+
+<!-- PREVIOUSLY: we were able to use 1.13.1, but from 1.12.6-1.13.1 docker changed stuff & things are just... wonky.
 1. Install [Docker for Mac v1.13.1](https://download.docker.com/mac/stable/1.13.1.15353/Docker.dmg) making sure you meet the [prerequisites](https://docs.docker.com/docker-for-mac/#/what-to-know-before-you-install).
 
   Note:  Do not update Docker past v1.13.1 as there are known compatibility issues with newer versions of Docker and `oc`.
+-->
+
 1. Once Docker is running, add an insecure registry of `172.30.0.0/16`:
    1. From the Docker menu in the toolbar, select `Preferences...`
    1. Click on `Daemon` in the preferences dialog
