@@ -34,7 +34,7 @@ com/docker-for-mac/#/what-to-know-before-you-install).
 
       Open Terminal and run:
 
-      ```
+      ```bash
       $ brew install socat
       ```
 
@@ -76,7 +76,7 @@ com/docker-for-mac/#/what-to-know-before-you-install).
 
 1. Open a new Terminal window (so the changes from the previous step are loaded) and run
 
- ```
+ ```bash
   # the --use-existing-config flag is optional
   # --version=latest is ideal, but we find that in dev things break
   # --use-existing-config is essential between cluster down / cluster up, if you want to save state
@@ -87,7 +87,7 @@ com/docker-for-mac/#/what-to-know-before-you-install).
 
  To stop your cluster, run:
  
- ```
+ ```bash
   $ oc cluster down
  ```
 
