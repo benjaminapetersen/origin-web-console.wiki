@@ -394,3 +394,12 @@ spec:
 `OS_DEBUG=true OS_BUILD_ENV_PRESERVE=_output/local/bin hack/env OS_BUILD_PLATFORMS=darwin/amd64 hack/build-go.sh cmd/oc`
 
 Do note that this builds `oc` in a `docker` container.  Doesn't relate to Vagrant.
+
+## Pulling the catalog images
+
+You may need to edit the YAML of the two deployments in the catalog project.  Likely they reference the `:canary` tag, but this tends to be broken.  As of this writing, `v0.0.3` seems pretty stable.  Update the yaml, and optionally you can do this:
+
+```bash
+docker pull quay.io/kubernetes-service-catalog/apiserver:v0.0.3 # :canary tag will prob not work
+docker pull quay.io/kubernetes-service-catalog/controller-manager:v0.0.3 # :canary tag will prob not work
+```
