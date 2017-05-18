@@ -114,7 +114,7 @@ $ oc cluster up --version=v3.6.0-alpha.1 --host-config-dir=$HOME/go/data/openshi
 # cluster down
 $ oc cluster down
 # edit the config file, updating enableTemplateServiceBroker from false to true:
-$ vim ~/openshift.local.config/master/master-config.yaml  
+$ vim ~/go/data/openshift.local.config/master/master-config.yaml  
 # then, cluster it back up
 $  oc cluster up --version=v3.6.0-alpha.1 --use-existing-config --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd --host-pv-dir=$HOME/go/data/openshift.local.volumes 
 # 
