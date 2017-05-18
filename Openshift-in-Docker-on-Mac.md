@@ -82,7 +82,20 @@ com/docker-for-mac/#/what-to-know-before-you-install).
   # --use-existing-config is essential between cluster down / cluster up, if you want to save state
   # --host-data-dir is helpful so you can manipulate files between cluster down / cluster up
   $ oc cluster up --metrics --version=v3.6.0-alpha.1 --use-existing-config --host-data-dir=/Users/bpeterse/go/data
-
+  #
+  # Be mindful of output, you will need this info later to ensure the web console can talk to the server:
+  # 
+  # The server is accessible via web console at:
+  #    https://127.0.0.1:8443
+  #
+  # The metrics service is available at:
+  #    https://metrics-openshift-infra.127.0.0.1.nip.io 
+  #
+  # You are logged in as:
+  #    User:     developer
+  #
+  # To login as administrator:
+  #    oc login -u system:admin
  ```
 
  To stop your cluster, run:
