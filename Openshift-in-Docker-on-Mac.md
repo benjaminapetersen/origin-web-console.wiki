@@ -140,6 +140,27 @@ $ oc adm policy add-cluster-role-to-group templateservicebroker-client system:un
 
 Create a Service Catalog Project
 
+```bash
+$ oc login -u developer -p developer
+$ oc new-project service-catalog
+```
+Deploy the Catalog Template
+
+
+## Deploy the catalog template
+<!-- 
+PREV FILES:
+- https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd
+-->
+
+Use [this file](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd) to deploy the service catalog, either via the web console, or `oc create -f` with [the raw version](https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/cf4c55fc38a1bd20baa90a97ca5def03b1aceec3/gistfile1.txt).
+
+```bash 
+# NOTE: be sure to use a project named `service-catalog`, the api server name will be at
+# apiserver-<project-name>.nip.io
+$ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/518ffcd3139671f04aad9f21342f845c992f5543/gistfile1.txt | oc create -f -
+```
+Now would be a good time to ensure things are running. Check the web console
 
 ## Run the Web Console
 
