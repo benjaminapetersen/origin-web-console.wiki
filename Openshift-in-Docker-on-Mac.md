@@ -160,63 +160,120 @@ Use [this file](https://gist.github.com/jwforres/78d8c2a939e5e69e31ddd32471ce79f
 # apiserver-<project-name>.nip.io
 $ oc process -f https://gist.githubusercontent.com/jwforres/78d8c2a939e5e69e31ddd32471ce79fd/raw/518ffcd3139671f04aad9f21342f845c992f5543/gistfile1.txt | oc create -f -
 ```
-Now would be a good time to ensure things are running. Check the web console
+Now, double check that things are running. 
 
 ## Run the Web Console
 
-1. Within your [origin-web-console](https://github.com/openshift/origin-web-console) fork, create or edit `app/config.local.js` with the following contents:
+- visit the [web console](https://localhost:9000)
+- if its not, then ensure your console config is setup correctly.  Here is an example with some comments:
+```JavaScript 
+// from the usual directory, HOWEVER, you will need to tinker with your 
+// config.local.json. I find it easier to swap your host like this:
+//var hostIP = '127.0.0.1';       // localhost
+var hostIP = '10.245.2.2';        // => if Vagrant
+// var hostIP = '172.30.0.0/16'   // => if Docker
+var hostPort = ':8443';
+var fullHost = hostIP + hostPort;
 
-```JavaScript
-  // likely at this point you have or still run Openshift in a variety of environments.
-  // To keep from having a bunch of duplicate configs, keep the hosts in vars at the 
-  // top of your config, then swap the one that is actually in use:
-  var vagrantHost = '10.245.2.2';
-  var dockerHost = '127.0.0.1';    // I am currently using Docker
-  var localHost = 'localhost';
-  var port = ':8443';  // all use the same port
-
-  // now, pick what you are actually using:
-  var host = dockerHost;
-  var hostAndPort = host + port;
-
-  // and the following config should work:
-  var OPENSHIFT_CONFIG = {
+  window.OPENSHIFT_CONFIG = {
     apis: {
-      hostPort: hostAndPort,
+      hostPort: fullHost,
       prefix: "/apis"
     },
     api: {
       openshift: {
-        hostPort: hostAndPort,
+        hostPort: fullHost,
         prefix: "/oapi"
       },
       k8s: {
-        hostPort: hostAndPort,
+        hostPort: fullHost,
         prefix: "/api"
       }
     },
     auth: {
-      oauth_authorize_uri: hostAndPort + "/oauth/authorize",
+      oauth_authorize_uri: 'https://' + fullHost + "/oauth/authorize",
       oauth_redirect_base: "https://localhost:9000/dev-console",
       oauth_client_id: "openshift-web-console",
       logout_uri: ""
     },
     loggingURL: "",
-    metricsURL: "https://metrics-openshift-infra." + host + ".xip.io/hawkular/metrics"
+    metricsURL: "https://metrics-openshift-infra." + hostIP + ".nip.io/hawkular/metrics",
+    // The additional servers stanza is essential.
+    //
+    additionalServers: [{
+      protocol: "https",
+      hostPort: "apiserver-service-catalog." + hostIP + ".nip.io",
+      // or this, if you can't get the --routing-suffix=10.245.2.2.nip.io to work properly:
+      // if you use this host port, then you need to add a line or two in your /etc/hosts file 
+      // on your local machine (not the vagrant machine).  
+      // instructions are below 
+      hostPort: "apiserver-service-catalog." + '127.0.0.1' + ".nip.io",
+      prefix: "/apis"
+    }]
   };
 
   window.OPENSHIFT_VERSION = {
     openshift: "dev-mode",
     kubernetes: "dev-mode"
   };
+```
+Once console is ok, check that you can hit the catalog directly (?) [https://apiserver-service-catalog.10.245.2.2.nip.io/](https://apiserver-service-catalog.10.245.2.2.nip.io/).
 
-  // export the config
-  window.OPENSHIFT_CONFIG = OPENSHIFT_CONFIG;
-  console.log('using the following OPENSHIFT_CONFIG: ', window.OPENSHIFT_CONFIG);
+If you can't hit the catalog properly, or if it is listed with a `127.0.0.1` IP address for the route, then edit your `/etc/hosts` file:
+
+```bash
+# /etc/hosts
+# service catalog stuff
+10.245.2.2 apiserver-service-catalog.10.245.2.2.nip.io
+10.245.2.2 apiserver-service-catalog.127.0.0.1.nip.io
 ```
 
-1. `grunt serve`
+## Perms so the catalog can talk to the API
 
-1. Visit [https://localhost:9000](https://localhost:9000)
+```bash
+oc login -u system:admin
+oc adm policy add-cluster-role-to-user admin system:serviceaccount:service-catalog:default
+```
 
-1. Visit [https://metrics-openshift-infra.127.0.0.1.nip.io/hawkular/metrics](https://metrics-openshift-infra.127.0.0.1.nip.io/hawkular/metrics) & approve otherwise you will not get metrics.
+
+## Short term: use the UPS broker
+
+The 3 components for the broker are in `yaml` files [in this gist](https://gist.github.com/spadgett/80f844c380b94e0adacfc614013bc774).
+
+```bash
+# create a project for the broker
+$ oc login -u developer -p developer
+$ oc new-project ups-broker
+# deploy the ups broker, 3 parts, in this order.
+# the first two can be done from the CLI,
+# the last part should be done from the web console.
+$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-deployment.yaml -n ups-broker
+# deployment "ups-broker" created
+$ oc create -f https://gist.githubusercontent.com/spadgett/80f844c380b94e0adacfc614013bc774/raw/9e88765d93f5d435c1abc9fad2cda6dea4562ed9/ups-broker-service.yaml -n ups-broker
+```
+
+### Deploy the broker
+
+Finally, in any project in the console (the broker is cluster scoped, so it doesn't matter), navigate to the create 'from yaml' tab and paste in the following (or get it from this gist [ups-broker-broker.yaml](https://gist.github.com/spadgett/80f844c380b94e0adacfc614013bc774)) 
+
+```yaml
+# Step 3
+# Run the above 2 commands first
+# It is recommended to get this YAML from the actual GIST in case something is updated
+# Finally, paste it in the YAML tab of the web console, do not create -f from the CLI, 
+# currently openshift does not recognize the kind Broker. :/
+apiVersion: servicecatalog.k8s.io/v1alpha1
+kind: Broker
+metadata:
+  name: ups-broker
+spec:
+  url: http://ups-broker.ups-broker.svc.cluster.local
+```
+
+Then, navigate to the `service-catalog` project in the console. Go to the controller manager (deployment), check its pod, look at the logs and look for these lines:
+
+```bash
+1 controller.go:189] Successfully converted catalog payload from Broker ups-broker to service-catalog API
+1 controller.go:192] Reconciling serviceClass user-provided-service (broker ups-broker)
+1 controller.go:199] Reconciled serviceClass user-provided-service (broker ups-broker)
+```
