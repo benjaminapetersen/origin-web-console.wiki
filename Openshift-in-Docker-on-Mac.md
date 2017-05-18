@@ -127,6 +127,19 @@ $  oc cluster up --version=v3.6.0-alpha.1 --use-existing-config --host-config-di
 # --version=latest is likely sufficient, unless you really need to pin to a particular commit, then:
 # --version="$(git log -1 --pretty=%h )"
 ```
+## Now, some evil and dangerous stuff
+
+Allow system:unauthenticated access to the template broker. Yup. Bad. But good, for dev, but bad. 
+
+```bash
+# not in a real env else you be crazy
+$ oc login -u system:admin
+$ oc adm policy reconcile-cluster-roles --confirm
+$ oc adm policy add-cluster-role-to-group templateservicebroker-client system:unauthenticated
+```
+
+Create a Service Catalog Project
+
 
 ## Run the Web Console
 
