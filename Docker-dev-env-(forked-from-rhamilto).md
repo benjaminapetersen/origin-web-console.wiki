@@ -1,6 +1,7 @@
 ## Setting up a dev environment using Docker for Mac and `oc cluster up`
 
-1. Install [Docker for Mac v1.12.1](https://download.docker.com/mac/stable/1.12.1.12133/Docker.dmg) making sure you meet the [prerequisites](https://docs.docker.com/docker-for-mac/#/what-to-know-before-you-install).
+1. Install [Docker for Mac v1.12.1](https://download.docker.com/mac/stable/1.12.1.12133/Docker.dmg) making sure you meet the [prerequisites](https://docs.docker.
+com/docker-for-mac/#/what-to-know-before-you-install).
 
    > *Do not* update Docker past v1.12.x as there are known compatibility issues
 
@@ -56,17 +57,10 @@
   $ cp ~/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64/oc /usr/local/bin/oc
   # or, do the following & just add it to your path so you can rebuild whenever you feel like it & not have to 
   # move the file around
-
+  $ sudo nano ~/.bash_profile
+  # Add the following, using your correct `oc` binary path
+  $ export PATH=$PATH:/Users/rhamilto/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64 
 ```
-
-     1. Add the location of built `oc` binary to your path:
-        1. `sudo nano ~/.bash_profile`
-        1. Add the following, using your correct `oc` binary path
-
-           ```
-           # oc
-           export PATH=$PATH:/Users/rhamilto/go/src/github.com/openshift/origin/_output/local/bin/darwin/amd64 
-           ```
 
    * OR using homebrew with: `brew install openshift-cli`
    
