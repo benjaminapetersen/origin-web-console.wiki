@@ -277,3 +277,39 @@ Then, navigate to the `service-catalog` project in the console. Go to the contro
 1 controller.go:192] Reconciling serviceClass user-provided-service (broker ups-broker)
 1 controller.go:199] Reconciled serviceClass user-provided-service (broker ups-broker)
 ```
+
+
+## Tips, Tricks, Bugs, Whatever
+
+### Quick rebuild
+
+```bash
+# in openshift/origin
+# quick rebuild the oc command
+# if you are running in a container, don't need to compile everything!
+$ hack/build-go.sh cmd/oc
+# once build, verify which you are using:
+$ which oc
+# if it isn't something like:
+#  _output/local/bin/darwin/amd64
+# you prob area not actually using what you built
+```
+
+### Run latest origin in a container
+
+```bash
+$ oc cluster down
+$ docker pull openshift/origin:latest
+# add whatever other flags you like, just remember that if there were any major changes,
+# you may not be able to --use-existing-config
+$ oc cluster up --version=latest
+```
+
+### Build oc in a container (if you don't have go installed locally)
+
+This will do the build within a container that contains our build runtime and extract oc back out of it:
+
+```bash
+# because, who builds locally when you can build in a container...srsly & fo'realz
+OS_DEBUG=true OS_BUILD_ENV_PRESERVE=_output/local/bin hack/env OS_BUILD_PLATFORMS=darwin/amd64 hack/build-go.sh cmd/oc
+```
