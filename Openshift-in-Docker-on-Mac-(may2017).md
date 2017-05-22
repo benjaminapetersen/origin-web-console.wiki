@@ -81,7 +81,9 @@ com/docker-for-mac/#/what-to-know-before-you-install).
   # --version=latest is ideal, but we find that in dev things break
   # --use-existing-config is essential between cluster down / cluster up, if you want to save state
   # --host-data-dir is helpful so you can manipulate files between cluster down / cluster up
-  $ oc cluster up --metrics --version=v3.6.0-alpha.1 --use-existing-config --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd --host-pv-dir=$HOME/go/data/openshift.local.volumes
+  # at times a specific version may be helpful --version=v3.6.0-alpha.1
+  # leave off this flag --host-pv-dir=$HOME/go/data/openshift.local.volumes
+  $  oc cluster up --version=latest --use-existing-config --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd  
   #
   # Be mindful of output, you will need this info later to ensure the web console can talk to the server:
   # 
@@ -116,7 +118,9 @@ $ oc cluster down
 # edit the config file, updating enableTemplateServiceBroker from false to true:
 $ vim ~/go/data/openshift.local.config/master/master-config.yaml  
 # then, cluster it back up
-$  oc cluster up --version=v3.6.0-alpha.1 --use-existing-config --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd --host-pv-dir=$HOME/go/data/openshift.local.volumes 
+# at times a specific version may be helpful --version=v3.6.0-alpha.1
+# leave off this flag --host-pv-dir=$HOME/go/data/openshift.local.volumes
+$  oc cluster up --version=latest --use-existing-config --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd  
 # 
 # NOTE:
 # the flag --routing-suffix=10.245.2.2.nip.io
