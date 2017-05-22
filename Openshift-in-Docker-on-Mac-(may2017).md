@@ -81,7 +81,7 @@ com/docker-for-mac/#/what-to-know-before-you-install).
   # --version=latest is ideal, but we find that in dev things break
   # --use-existing-config is essential between cluster down / cluster up, if you want to save state
   # --host-data-dir is helpful so you can manipulate files between cluster down / cluster up
-  $ oc cluster up --metrics --version=v3.6.0-alpha.1 --use-existing-config --host-data-dir=~/go/data
+  $ oc cluster up --metrics --version=v3.6.0-alpha.1 --use-existing-config --host-config-dir=$HOME/go/data/openshift.local.config --host-data-dir=$HOME/go/data/openshift.local.etcd --host-pv-dir=$HOME/go/data/openshift.local.volumes
   #
   # Be mindful of output, you will need this info later to ensure the web console can talk to the server:
   # 
