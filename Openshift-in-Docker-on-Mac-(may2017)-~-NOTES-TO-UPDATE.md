@@ -1,7 +1,9 @@
+```bash 
 oc cluster up --version=latest --host-config-dir=/Users/bpeterse/go/data/openshift.local.config --host-data-dir=/Users/bpeterse/go/data/openshift.local.etcd
-
+```
+```bash 
 oc cluster up —use-existing-config --version=latest --host-config-dir=/Users/bpeterse/go/data/openshift.local.config --host-data-dir=/Users/bpeterse/go/data/openshift.local.etcd
-
+```
 
 
 
