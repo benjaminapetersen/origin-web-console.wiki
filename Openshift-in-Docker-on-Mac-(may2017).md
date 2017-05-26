@@ -106,9 +106,12 @@ com/docker-for-mac/#/what-to-know-before-you-install).
   $ oc cluster down
  ```
 
-## Running the Catalog & Broker
+## Running the Catalog & Broker (deprecated)
+
+Don't bother with this, the `enableTemplateBroker` flag no longer exists in `master-config.yaml`.  We will just install the `ups-broker` at a later point in these instructions.
 
 ```bash
+# DEPRECATED
 # create directories for persistence
 $ mkdir ~/go/data/openshift.local.{config,volumes,etcd}
 # cluster up for defaults (we will then cluster down & edit)
