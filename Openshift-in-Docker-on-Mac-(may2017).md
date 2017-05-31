@@ -13,6 +13,10 @@ com/docker-for-mac/#/what-to-know-before-you-install).
   Note:  Do not update Docker past v1.13.1 as there are known compatibility issues with newer versions of Docker and `oc`.
 -->
 
+1. For reference, docker version links (plz use above recommended version, however):
+    1. [Docker for Mac v1.13.1](https://download.docker.com/mac/stable/1.13.1.15353/Docker.dmg)
+    1. [Docker for Mac v1.12.1](https://download.docker.com/mac/stable/1.12.1.12133/Docker.dmg)
+
 1. Once Docker is running, add an insecure registry of `172.30.0.0/16`:
    1. From the Docker menu in the toolbar, select `Preferences...`
    1. Click on `Daemon` in the preferences dialog
